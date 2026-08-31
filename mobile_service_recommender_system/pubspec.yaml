@@ -1,0 +1,81 @@
+name: mobile_service_recommender_system
+
+description: "ArtisanLink - Mobile-Based Service Recommender System"
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+
+
+environment:
+
+  sdk: ^3.12.2
+
+
+
+dependencies:
+
+  flutter:
+
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  google_fonts: ^6.2.1
+
+  go_router: ^14.6.2
+
+  flutter_riverpod: ^2.6.1
+
+  supabase_flutter: ^2.8.3
+
+  firebase_core: ^3.8.1
+
+  firebase_messaging: ^15.1.6
+
+  geolocator: ^13.0.2
+
+  geocoding: ^3.0.0
+
+  shared_preferences: ^2.3.3
+
+  hive: ^2.2.3
+
+  hive_flutter: ^1.1.0
+
+  flutter_local_notifications: ^18.0.1
+
+  image_picker: ^1.1.2
+
+  intl: ^0.20.2
+
+  uuid: ^4.5.1
+
+  http: ^1.2.2
+
+  path_provider: ^2.1.5
+  smooth_page_indicator: ^1.2.0+3
+  shimmer: ^3.0.0
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+
+dev_dependencies:
+
+  flutter_test:
+
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+
+
+flutter:
+
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
+
