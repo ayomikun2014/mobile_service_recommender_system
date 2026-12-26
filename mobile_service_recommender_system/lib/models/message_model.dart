@@ -26,7 +26,9 @@ class MessageModel {
     return MessageModel(
       id: id ?? map['id'] as String? ?? '',
       // Shared column is `conversation_id`.
-      chatId: (map['conversation_id'] ?? map['chatId'] ?? map['chat_id']) as String? ??
+      chatId:
+          (map['conversation_id'] ?? map['chatId'] ?? map['chat_id'])
+              as String? ??
           '',
       senderId: (map['senderId'] ?? map['sender_id']) as String? ?? '',
       // Shared column is `content`.
@@ -34,7 +36,8 @@ class MessageModel {
       imageUrl: imageUrl,
       audioUrl: (map['audioUrl'] ?? map['audio_url']) as String?,
       // No `type` column on the shared table — infer it from the payload.
-      type: map['type'] as String? ??
+      type:
+          map['type'] as String? ??
           ((imageUrl != null && imageUrl.isNotEmpty) ? 'image' : 'text'),
       isRead: (map['isRead'] ?? map['is_read']) as bool? ?? false,
       createdAt: _parseDate(map['createdAt'] ?? map['created_at']),
@@ -44,16 +47,16 @@ class MessageModel {
   /// [recipientId] is required by the shared table (NOT NULL) and is supplied
   /// by ChatService, which derives it from the thread id.
   Map<String, dynamic> toMap({String? recipientId, String senderName = ''}) => {
-        'id': id,
-        'conversation_id': chatId,
-        'sender_id': senderId,
-        'sender_name': senderName,
-        'recipient_id': ?recipientId,
-        'content': text,
-        'image_url': imageUrl,
-        'is_read': isRead,
-        'created_at': createdAt.toIso8601String(),
-      };
+    'id': id,
+    'conversation_id': chatId,
+    'sender_id': senderId,
+    'sender_name': senderName,
+    'recipient_id': ?recipientId,
+    'content': text,
+    'image_url': imageUrl,
+    'is_read': isRead,
+    'created_at': createdAt.toIso8601String(),
+  };
 
   static DateTime _parseDate(dynamic value) {
     if (value is DateTime) return value;

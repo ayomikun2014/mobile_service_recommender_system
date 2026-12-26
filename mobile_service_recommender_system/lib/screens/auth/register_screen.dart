@@ -50,7 +50,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
     setState(() => _loading = true);
     try {
-      final user = await ref.read(authRepositoryProvider).register(
+      final user = await ref
+          .read(authRepositoryProvider)
+          .register(
             email: _email.text.trim(),
             password: _password.text,
             displayName: _name.text.trim(),
@@ -65,9 +67,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       // Set the session before navigating, or the redirect sends the brand new
       // account straight back to /login.
       authSession.update(isAuthenticated: true, userRole: user.role);
-      context.go(user.role == AppConstants.roleArtisan
-          ? AppRoutes.artisanHome
-          : AppRoutes.clientHome);
+      context.go(
+        user.role == AppConstants.roleArtisan
+            ? AppRoutes.artisanHome
+            : AppRoutes.clientHome,
+      );
     } catch (e) {
       if (mounted) _showMessage(_friendlyError(e));
     } finally {
@@ -156,7 +160,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         label: 'Price from (NGN)',
                         keyboardType: TextInputType.number,
                         inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly
+                          FilteringTextInputFormatter.digitsOnly,
                         ],
                         prefixIcon: const Icon(Icons.payments_outlined),
                         validator: (v) => (v == null || v.trim().isEmpty)
@@ -171,14 +175,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         label: 'Price to (NGN)',
                         keyboardType: TextInputType.number,
                         inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly
+                          FilteringTextInputFormatter.digitsOnly,
                         ],
                         validator: (v) {
                           final maxV = double.tryParse((v ?? '').trim());
                           final minV =
                               double.tryParse(_minPrice.text.trim()) ?? 0;
                           if (maxV == null) return 'Enter your upper price';
-                          if (maxV < minV) return 'Must be above the lower price';
+                          if (maxV < minV)
+                            return 'Must be above the lower price';
                           return null;
                         },
                       ),

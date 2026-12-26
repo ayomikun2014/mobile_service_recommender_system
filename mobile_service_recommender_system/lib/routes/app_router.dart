@@ -48,7 +48,8 @@ GoRouter createAppRouter({AuthGate? authGate}) {
     redirect: (context, state) {
       // A fixed gate can still be injected by tests; otherwise follow the live
       // session.
-      final gate = authGate ??
+      final gate =
+          authGate ??
           AuthGate(
             isAuthenticated: authSession.isAuthenticated,
             userRole: authSession.userRole,
@@ -316,7 +317,7 @@ GoRouter createAppRouter({AuthGate? authGate}) {
         path: AppRoutes.favorites,
         name: 'favorites',
         parentNavigatorKey: rootNavigatorKey,
-                builder: (context, state) => const client_favorites.FavoritesScreen(),
+        builder: (context, state) => const client_favorites.FavoritesScreen(),
       ),
       GoRoute(
         path: AppRoutes.search,

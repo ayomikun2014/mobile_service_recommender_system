@@ -19,9 +19,7 @@ class SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
       child: Row(
         children: [
-          Expanded(
-            child: Text(title, style: AppTextStyles.titleLarge()),
-          ),
+          Expanded(child: Text(title, style: AppTextStyles.titleLarge())),
           if (actionLabel != null && onAction != null)
             TextButton(onPressed: onAction, child: Text(actionLabel!)),
         ],

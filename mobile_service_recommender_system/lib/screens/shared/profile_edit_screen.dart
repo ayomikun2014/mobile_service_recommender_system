@@ -72,15 +72,17 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
 
     if (me.role == AppConstants.roleArtisan) {
       try {
-        final artisan =
-            await ref.read(artisanRepositoryProvider).getById(me.uid);
+        final artisan = await ref
+            .read(artisanRepositoryProvider)
+            .getById(me.uid);
         if (artisan != null) {
           _artisan = artisan;
           _businessName.text = artisan.businessName;
           _description.text = artisan.description;
           _experience.text = '${artisan.yearsOfExperience}';
-          _basePrice.text =
-              artisan.basePrice > 0 ? artisan.basePrice.toStringAsFixed(0) : '';
+          _basePrice.text = artisan.basePrice > 0
+              ? artisan.basePrice.toStringAsFixed(0)
+              : '';
           if (_address.text.isEmpty) _address.text = artisan.address;
         }
       } catch (_) {
@@ -92,8 +94,10 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
   }
 
   Future<void> _pickPhoto() async {
-    final picked =
-        await _picker.pickImage(source: ImageSource.gallery, imageQuality: 80);
+    final picked = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+    );
     if (picked == null || !mounted) return;
     setState(() => _newPhoto = File(picked.path));
   }
@@ -120,7 +124,9 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
             .uploadProfileImage(userId: me.uid, file: _newPhoto!);
       }
 
-      await ref.read(userRepositoryProvider).update(
+      await ref
+          .read(userRepositoryProvider)
+          .update(
             me.copyWith(
               fullName: _name.text.trim(),
               phone: _phone.text.trim(),
@@ -132,14 +138,18 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
 
       final artisan = _artisan;
       if (artisan != null) {
-        await ref.read(artisanRepositoryProvider).update(
+        await ref
+            .read(artisanRepositoryProvider)
+            .update(
               artisan.copyWith(
                 businessName: _businessName.text.trim(),
                 description: _description.text.trim(),
-                yearsOfExperience: int.tryParse(_experience.text.trim()) ??
+                yearsOfExperience:
+                    int.tryParse(_experience.text.trim()) ??
                     artisan.yearsOfExperience,
                 basePrice:
-                    double.tryParse(_basePrice.text.trim()) ?? artisan.basePrice,
+                    double.tryParse(_basePrice.text.trim()) ??
+                    artisan.basePrice,
                 address: _address.text.trim(),
                 logoUrl: photoUrl,
               ),
@@ -151,8 +161,10 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
       _snack('Profile updated');
     } catch (e) {
       if (mounted) {
-        _snack('Could not save profile: '
-            '${AppError.message(e)}');
+        _snack(
+          'Could not save profile: '
+          '${AppError.message(e)}',
+        );
       }
     } finally {
       if (mounted) setState(() => _saving = false);

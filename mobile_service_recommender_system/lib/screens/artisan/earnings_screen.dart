@@ -13,12 +13,10 @@ class EarningsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Settled jobs only — the running total is credited when a payment
     // settles, so this list is what makes it up.
-    final paid = ref
-        .watch(bookingsProvider)
-        .where((b) => b.isPaid)
-        .toList()
-      ..sort((a, b) =>
-          (b.paidAt ?? b.updatedAt).compareTo(a.paidAt ?? a.updatedAt));
+    final paid = ref.watch(bookingsProvider).where((b) => b.isPaid).toList()
+      ..sort(
+        (a, b) => (b.paidAt ?? b.updatedAt).compareTo(a.paidAt ?? a.updatedAt),
+      );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Earnings')),
@@ -75,8 +73,7 @@ class EarningsScreen extends ConsumerWidget {
                       ? Icons.payments_outlined
                       : Icons.credit_card_rounded,
                 ),
-                title: Text(
-                    b.serviceName.isEmpty ? 'Service' : b.serviceName),
+                title: Text(b.serviceName.isEmpty ? 'Service' : b.serviceName),
                 subtitle: Text(
                   '${b.clientName.isEmpty ? 'Client' : b.clientName} · '
                   '${b.paidWithCash ? 'Cash' : 'Online'}'

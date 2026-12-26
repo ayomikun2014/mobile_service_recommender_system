@@ -7,7 +7,9 @@ import 'supabase_service.dart';
 
 class StorageService {
   StorageService({SupabaseClient? client})
-      : _client = client ?? (SupabaseService.isDemoMode ? null : Supabase.instance.client);
+    : _client =
+          client ??
+          (SupabaseService.isDemoMode ? null : Supabase.instance.client);
 
   final SupabaseClient? _client;
   final Uuid _uuid = const Uuid();
@@ -22,33 +24,38 @@ class StorageService {
   Future<String> uploadProfileImage({
     required String userId,
     required File file,
-  }) =>
-      _upload(
-          bucket: profileBucket, path: '$userId/${_uuid.v4()}.jpg', file: file);
+  }) => _upload(
+    bucket: profileBucket,
+    path: '$userId/${_uuid.v4()}.jpg',
+    file: file,
+  );
 
   Future<String> uploadBusinessImage({
     required String artisanId,
     required File file,
-  }) =>
-      _upload(
-          bucket: portfolioBucket,
-          path: '$artisanId/${_uuid.v4()}.jpg',
-          file: file);
+  }) => _upload(
+    bucket: portfolioBucket,
+    path: '$artisanId/${_uuid.v4()}.jpg',
+    file: file,
+  );
 
   Future<String> uploadChatImage({
     required String chatId,
     required File file,
-  }) =>
-      _upload(bucket: chatBucket, path: '$chatId/${_uuid.v4()}.jpg', file: file);
+  }) => _upload(
+    bucket: chatBucket,
+    path: '$chatId/${_uuid.v4()}.jpg',
+    file: file,
+  );
 
   Future<String> uploadBookingImage({
     required String bookingId,
     required File file,
-  }) =>
-      _upload(
-          bucket: bookingBucket,
-          path: '$bookingId/${_uuid.v4()}.jpg',
-          file: file);
+  }) => _upload(
+    bucket: bookingBucket,
+    path: '$bookingId/${_uuid.v4()}.jpg',
+    file: file,
+  );
 
   Future<String> _upload({
     required String bucket,
@@ -60,7 +67,9 @@ class StorageService {
       return 'demo://storage/$bucket/$path';
     }
 
-    await client.storage.from(bucket).upload(
+    await client.storage
+        .from(bucket)
+        .upload(
           path,
           file,
           fileOptions: const FileOptions(cacheControl: '3600', upsert: true),
@@ -71,7 +80,9 @@ class StorageService {
 
   Future<void> deleteByUrl(String downloadUrl) async {
     final client = _client;
-    if (SupabaseService.isDemoMode || downloadUrl.startsWith('demo://') || client == null) {
+    if (SupabaseService.isDemoMode ||
+        downloadUrl.startsWith('demo://') ||
+        client == null) {
       return;
     }
 

@@ -30,8 +30,10 @@ class AdminRepository {
   AdminRepository({
     SupabaseClient? client,
     required UserRepository userRepository,
-  })  : _client = client ?? (SupabaseService.isDemoMode ? null : Supabase.instance.client),
-        _userRepository = userRepository;
+  }) : _client =
+           client ??
+           (SupabaseService.isDemoMode ? null : Supabase.instance.client),
+       _userRepository = userRepository;
 
   final SupabaseClient? _client;
   final UserRepository _userRepository;
@@ -53,7 +55,10 @@ class AdminRepository {
     final users = await client.from('users').count();
     final artisans = await client.from('artisans').count();
     final bookings = await client.from('bookings').count();
-    final complaints = await client.from('complaints').count(CountOption.exact).eq('status', 'open');
+    final complaints = await client
+        .from('complaints')
+        .count(CountOption.exact)
+        .eq('status', 'open');
 
     // Revenue is what has actually been settled, not what was quoted.
     double revenue = 0;
@@ -88,9 +93,7 @@ class AdminRepository {
       return [];
     }
     final res = await client.from('users').select();
-    return (res as List)
-        .map((d) => UserModel.fromMap(d, id: d['id']))
-        .toList();
+    return (res as List).map((d) => UserModel.fromMap(d, id: d['id'])).toList();
   }
 
   Future<void> setUserRole(String userId, String role) async {
@@ -156,10 +159,13 @@ class AdminRepository {
       }
       return;
     }
-    await client.from('complaints').update({
-      'status': 'resolved',
-      'resolved_at': DateTime.now().toIso8601String(),
-    }).eq('id', id);
+    await client
+        .from('complaints')
+        .update({
+          'status': 'resolved',
+          'resolved_at': DateTime.now().toIso8601String(),
+        })
+        .eq('id', id);
   }
 
   Future<void> publishAnnouncement({

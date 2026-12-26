@@ -42,17 +42,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     setState(() => _loading = true);
     try {
-      final user = await ref.read(authRepositoryProvider).login(
-            email: _email.text.trim(),
-            password: _password.text,
-          );
+      final user = await ref
+          .read(authRepositoryProvider)
+          .login(email: _email.text.trim(), password: _password.text);
 
       if (!mounted) return;
 
       // An admin can suspend an account; don't let it straight in.
       if (!user.isActive) {
         _showMessage(
-            'Your account has been suspended. Please contact support.');
+          'Your account has been suspended. Please contact support.',
+        );
         await ref.read(authRepositoryProvider).logout();
         return;
       }

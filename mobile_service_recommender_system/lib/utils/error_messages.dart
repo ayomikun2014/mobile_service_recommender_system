@@ -213,7 +213,8 @@ class AppError {
     // below, or a deliberate line like "Booking not found" gets flattened into
     // the generic record-not-found wording.
     final cleaned = raw.replaceFirst('Exception: ', '').trim();
-    final looksTechnical = cleaned.contains('Exception') ||
+    final looksTechnical =
+        cleaned.contains('Exception') ||
         cleaned.contains('Error:') ||
         cleaned.contains('{') ||
         cleaned.contains('#0') ||

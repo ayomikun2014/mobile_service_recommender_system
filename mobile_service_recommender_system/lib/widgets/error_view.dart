@@ -20,13 +20,9 @@ class ErrorView extends StatelessWidget {
 
   /// Wording derived from a thrown error, so no screen has to interpret a
   /// backend exception itself.
-  ErrorView.from(
-    Object? error, {
-    super.key,
-    this.onRetry,
-    this.compact = false,
-  })  : title = AppError.headline(error),
-        message = AppError.message(error);
+  ErrorView.from(Object? error, {super.key, this.onRetry, this.compact = false})
+    : title = AppError.headline(error),
+      message = AppError.message(error);
 
   final String message;
 

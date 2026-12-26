@@ -72,7 +72,8 @@ class AdminDashboardScreen extends ConsumerWidget {
             const SizedBox(height: 12),
             _CategoryBreakdown(
               counts: _countByCategory(
-                  artisans.map((a) => a.categoryName).toList()),
+                artisans.map((a) => a.categoryName).toList(),
+              ),
               tone: scheme,
             ),
             const SizedBox(height: 24),
@@ -107,8 +108,10 @@ class _CategoryBreakdown extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Center(
-            child: Text('No artisans registered yet',
-                style: AppTextStyles.bodyMedium(color: tone.outline)),
+            child: Text(
+              'No artisans registered yet',
+              style: AppTextStyles.bodyMedium(color: tone.outline),
+            ),
           ),
         ),
       );
@@ -130,10 +133,12 @@ class _CategoryBreakdown extends StatelessWidget {
                   children: [
                     SizedBox(
                       width: 110,
-                      child: Text(e.key,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.bodySmall()),
+                      child: Text(
+                        e.key,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.bodySmall(),
+                      ),
                     ),
                     Expanded(
                       child: ClipRRect(
@@ -176,10 +181,12 @@ class _Stat extends StatelessWidget {
             children: [
               Text(label, style: AppTextStyles.labelMedium()),
               const SizedBox(height: 8),
-              Text(value,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.headlineSmall()),
+              Text(
+                value,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.headlineSmall(),
+              ),
             ],
           ),
         ),

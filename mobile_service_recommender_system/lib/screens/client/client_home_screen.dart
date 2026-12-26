@@ -53,7 +53,8 @@ class _ClientHomeScreenState extends ConsumerState<ClientHomeScreen> {
               final artisan = items[i];
               return ArtisanCard(
                 artisan: artisan,
-                onTap: () => context.push(AppRoutes.artisanDetailPath(artisan.id)),
+                onTap: () =>
+                    context.push(AppRoutes.artisanDetailPath(artisan.id)),
               );
             },
           ),
@@ -65,7 +66,8 @@ class _ClientHomeScreenState extends ConsumerState<ClientHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final artisans = ref.watch(artisansProvider);
-    final sortedByRating = [...artisans]..sort((a, b) => b.rating.compareTo(a.rating));
+    final sortedByRating = [...artisans]
+      ..sort((a, b) => b.rating.compareTo(a.rating));
     final sortedByBookings = [...artisans]
       ..sort((a, b) => b.bookingsCount.compareTo(a.bookingsCount));
     final nearby = [...artisans]

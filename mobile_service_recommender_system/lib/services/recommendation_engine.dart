@@ -35,8 +35,7 @@ class RecommendationEngine {
 
     final approved = artisans
         .where(
-          (a) =>
-              a.status == AppConstants.artisanStatusApproved || a.isApproved,
+          (a) => a.status == AppConstants.artisanStatusApproved || a.isApproved,
         )
         .where((a) => a.status != AppConstants.artisanStatusSuspended)
         .toList();
@@ -64,16 +63,20 @@ class RecommendationEngine {
         preferredCategory,
         bookedCategoryIds,
       );
-      final distanceScore =
-          distanceProximityScore(distance, maxKm: maxDistanceKm);
+      final distanceScore = distanceProximityScore(
+        distance,
+        maxKm: maxDistanceKm,
+      );
       final ratingScore = (artisan.averageRating / 5).clamp(0.0, 1.0);
       final priceScore = _priceScore(artisan.basePrice, minBudget, maxBudget);
       final availabilityScore = artisan.isAvailable ? 1.0 : 0.2;
-      final popularityScore =
-          maxBookings == 0 ? 0.0 : artisan.totalBookings / maxBookings;
+      final popularityScore = maxBookings == 0
+          ? 0.0
+          : artisan.totalBookings / maxBookings;
       final preferenceScore = _preferenceScore(artisan, client, favorites);
 
-      final score = AppConstants.weightCategory * categoryScore +
+      final score =
+          AppConstants.weightCategory * categoryScore +
           AppConstants.weightDistance * distanceScore +
           AppConstants.weightRating * ratingScore +
           AppConstants.weightPrice * priceScore +
@@ -82,11 +85,7 @@ class RecommendationEngine {
           AppConstants.weightPreference * preferenceScore;
 
       ranked.add(
-        RankedArtisan(
-          artisan: artisan,
-          score: score,
-          distanceKm: distance,
-        ),
+        RankedArtisan(artisan: artisan, score: score, distanceKm: distance),
       );
     }
 
@@ -100,53 +99,60 @@ class RecommendationEngine {
     required double userLng,
     double maxKm = AppConstants.maxNearbyDistanceKm,
   }) {
-    final list = artisans
-        .where(
-          (a) =>
-              (a.isApproved ||
-                  a.status == AppConstants.artisanStatusApproved) &&
-              a.status != AppConstants.artisanStatusSuspended,
-        )
-        .map((a) {
-          final d = haversineDistanceKm(
-            userLat,
-            userLng,
-            a.latitude,
-            a.longitude,
-          );
-          return RankedArtisan(
-            artisan: a,
-            score: distanceProximityScore(d, maxKm: maxKm),
-            distanceKm: d,
-          );
-        })
-        .where((r) => (r.distanceKm ?? maxKm) <= maxKm)
-        .toList()
-      ..sort((a, b) => (a.distanceKm ?? 0).compareTo(b.distanceKm ?? 0));
+    final list =
+        artisans
+            .where(
+              (a) =>
+                  (a.isApproved ||
+                      a.status == AppConstants.artisanStatusApproved) &&
+                  a.status != AppConstants.artisanStatusSuspended,
+            )
+            .map((a) {
+              final d = haversineDistanceKm(
+                userLat,
+                userLng,
+                a.latitude,
+                a.longitude,
+              );
+              return RankedArtisan(
+                artisan: a,
+                score: distanceProximityScore(d, maxKm: maxKm),
+                distanceKm: d,
+              );
+            })
+            .where((r) => (r.distanceKm ?? maxKm) <= maxKm)
+            .toList()
+          ..sort((a, b) => (a.distanceKm ?? 0).compareTo(b.distanceKm ?? 0));
     return list;
   }
 
   List<ArtisanModel> topRated(List<ArtisanModel> artisans, {int limit = 10}) {
-    final list = artisans
-        .where(
-          (a) => a.isApproved || a.status == AppConstants.artisanStatusApproved,
-        )
-        .toList()
-      ..sort((a, b) {
-        final byRating = b.averageRating.compareTo(a.averageRating);
-        if (byRating != 0) return byRating;
-        return b.totalReviews.compareTo(a.totalReviews);
-      });
+    final list =
+        artisans
+            .where(
+              (a) =>
+                  a.isApproved ||
+                  a.status == AppConstants.artisanStatusApproved,
+            )
+            .toList()
+          ..sort((a, b) {
+            final byRating = b.averageRating.compareTo(a.averageRating);
+            if (byRating != 0) return byRating;
+            return b.totalReviews.compareTo(a.totalReviews);
+          });
     return list.take(limit).toList();
   }
 
   List<ArtisanModel> mostBooked(List<ArtisanModel> artisans, {int limit = 10}) {
-    final list = artisans
-        .where(
-          (a) => a.isApproved || a.status == AppConstants.artisanStatusApproved,
-        )
-        .toList()
-      ..sort((a, b) => b.totalBookings.compareTo(a.totalBookings));
+    final list =
+        artisans
+            .where(
+              (a) =>
+                  a.isApproved ||
+                  a.status == AppConstants.artisanStatusApproved,
+            )
+            .toList()
+          ..sort((a, b) => b.totalBookings.compareTo(a.totalBookings));
     return list.take(limit).toList();
   }
 
@@ -154,12 +160,15 @@ class RecommendationEngine {
     List<ArtisanModel> artisans, {
     int limit = 10,
   }) {
-    final list = artisans
-        .where(
-          (a) => a.isApproved || a.status == AppConstants.artisanStatusApproved,
-        )
-        .toList()
-      ..sort((a, b) => b.lastActiveAt.compareTo(a.lastActiveAt));
+    final list =
+        artisans
+            .where(
+              (a) =>
+                  a.isApproved ||
+                  a.status == AppConstants.artisanStatusApproved,
+            )
+            .toList()
+          ..sort((a, b) => b.lastActiveAt.compareTo(a.lastActiveAt));
     return list.take(limit).toList();
   }
 
@@ -167,12 +176,15 @@ class RecommendationEngine {
     List<ArtisanModel> artisans, {
     int limit = 10,
   }) {
-    final list = artisans
-        .where(
-          (a) => a.isApproved || a.status == AppConstants.artisanStatusApproved,
-        )
-        .toList()
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    final list =
+        artisans
+            .where(
+              (a) =>
+                  a.isApproved ||
+                  a.status == AppConstants.artisanStatusApproved,
+            )
+            .toList()
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return list.take(limit).toList();
   }
 

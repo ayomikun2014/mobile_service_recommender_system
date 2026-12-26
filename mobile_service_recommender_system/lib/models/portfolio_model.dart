@@ -33,9 +33,9 @@ class PortfolioModel {
 
   factory PortfolioModel.fromMap(Map<String, dynamic> map, {String? id}) {
     final single = (map['image_url'] ?? map['imageUrl']) as String? ?? '';
-    final many = List<String>.from(map['image_urls'] ?? map['imageUrls'] ?? const [])
-        .where((u) => u.isNotEmpty)
-        .toList();
+    final many = List<String>.from(
+      map['image_urls'] ?? map['imageUrls'] ?? const [],
+    ).where((u) => u.isNotEmpty).toList();
 
     return PortfolioModel(
       id: id ?? map['id'] as String? ?? '',
@@ -43,22 +43,24 @@ class PortfolioModel {
       title: map['title'] as String? ?? '',
       description: map['description'] as String? ?? '',
       imageUrl: single,
-      imageUrls: many.isNotEmpty ? many : (single.isEmpty ? const [] : [single]),
+      imageUrls: many.isNotEmpty
+          ? many
+          : (single.isEmpty ? const [] : [single]),
       categoryId: (map['category_id'] ?? map['categoryId']) as String?,
       createdAt: _parseDate(map['created_at'] ?? map['createdAt']),
     );
   }
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'artisan_id': artisanId,
-        'title': title,
-        'description': description,
-        'image_url': imageUrl,
-        'image_urls': imageUrls.isNotEmpty ? imageUrls : [imageUrl],
-        'category_id': categoryId,
-        'created_at': createdAt.toIso8601String(),
-      };
+    'id': id,
+    'artisan_id': artisanId,
+    'title': title,
+    'description': description,
+    'image_url': imageUrl,
+    'image_urls': imageUrls.isNotEmpty ? imageUrls : [imageUrl],
+    'category_id': categoryId,
+    'created_at': createdAt.toIso8601String(),
+  };
 
   static DateTime _parseDate(dynamic value) {
     if (value is DateTime) return value;

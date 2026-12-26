@@ -1,0 +1,10 @@
+
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+**/google-services.json
+**/GoogleService-Info.plist
+node_modules/
+.artifacts/

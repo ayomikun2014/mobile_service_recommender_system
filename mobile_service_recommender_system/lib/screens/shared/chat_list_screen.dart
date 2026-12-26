@@ -15,8 +15,10 @@ import 'package:mobile_service_recommender_system/widgets/error_view.dart';
 
 /// Names for the other side of each thread. The shared `conversations` table
 /// stores participants as ids, so look the display names up once per user.
-final _participantNameProvider =
-    FutureProvider.family<UserModel?, String>((ref, userId) async {
+final _participantNameProvider = FutureProvider.family<UserModel?, String>((
+  ref,
+  userId,
+) async {
   if (userId.isEmpty) return null;
   return ref.watch(userRepositoryProvider).getById(userId);
 });
@@ -58,8 +60,7 @@ class ChatListScreen extends ConsumerWidget {
           return ListView.separated(
             itemCount: threads.length,
             separatorBuilder: (_, __) => const Divider(height: 1),
-            itemBuilder: (_, i) =>
-                _ThreadTile(thread: threads[i], myId: myId),
+            itemBuilder: (_, i) => _ThreadTile(thread: threads[i], myId: myId),
           );
         },
       ),
@@ -86,11 +87,7 @@ class _ThreadTile extends ConsumerWidget {
     final unread = thread.unreadCounts[myId] ?? 0;
 
     return ListTile(
-      leading: ProfileAvatar(
-        name: title,
-        imageUrl: other?.photoUrl,
-        size: 48,
-      ),
+      leading: ProfileAvatar(name: title, imageUrl: other?.photoUrl, size: 48),
       title: Text(title, style: AppTextStyles.titleSmall()),
       subtitle: Text(
         thread.lastMessage ?? '',
@@ -123,10 +120,8 @@ class _ThreadTile extends ConsumerWidget {
             ),
         ],
       ),
-      onTap: () => context.push(
-        AppRoutes.chatThreadPath(thread.id),
-        extra: title,
-      ),
+      onTap: () =>
+          context.push(AppRoutes.chatThreadPath(thread.id), extra: title),
     );
   }
 }

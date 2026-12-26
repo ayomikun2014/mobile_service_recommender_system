@@ -23,25 +23,31 @@ import '../services/storage_service.dart';
 
 final authServiceProvider = Provider<AuthService>((ref) => AuthService());
 
-final storageServiceProvider =
-    Provider<StorageService>((ref) => StorageService());
+final storageServiceProvider = Provider<StorageService>(
+  (ref) => StorageService(),
+);
 
-final locationServiceProvider =
-    Provider<LocationService>((ref) => LocationService());
+final locationServiceProvider = Provider<LocationService>(
+  (ref) => LocationService(),
+);
 
-final notificationServiceProvider =
-    Provider<NotificationService>((ref) => NotificationService());
+final notificationServiceProvider = Provider<NotificationService>(
+  (ref) => NotificationService(),
+);
 
 final chatServiceProvider = Provider<ChatService>((ref) => ChatService());
 
-final bookingServiceProvider =
-    Provider<BookingService>((ref) => BookingService());
+final bookingServiceProvider = Provider<BookingService>(
+  (ref) => BookingService(),
+);
 
-final paymentServiceProvider =
-    Provider<PaymentService>((ref) => PaymentService());
+final paymentServiceProvider = Provider<PaymentService>(
+  (ref) => PaymentService(),
+);
 
-final recommendationEngineProvider =
-    Provider<RecommendationEngine>((ref) => RecommendationEngine());
+final recommendationEngineProvider = Provider<RecommendationEngine>(
+  (ref) => RecommendationEngine(),
+);
 
 final localStorageServiceProvider = Provider<LocalStorageService>((ref) {
   return LocalStorageService();
@@ -77,8 +83,9 @@ final chatRepositoryProvider = Provider<ChatRepository>((ref) {
   return ChatRepository(ref.watch(chatServiceProvider));
 });
 
-final notificationRepositoryProvider =
-    Provider<NotificationRepository>((ref) => NotificationRepository());
+final notificationRepositoryProvider = Provider<NotificationRepository>(
+  (ref) => NotificationRepository(),
+);
 
 final portfolioRepositoryProvider = Provider<PortfolioRepository>((ref) {
   return PortfolioRepository();
@@ -89,7 +96,5 @@ final favoriteRepositoryProvider = Provider<FavoriteRepository>((ref) {
 });
 
 final adminRepositoryProvider = Provider<AdminRepository>((ref) {
-  return AdminRepository(
-    userRepository: ref.watch(userRepositoryProvider),
-  );
+  return AdminRepository(userRepository: ref.watch(userRepositoryProvider));
 });

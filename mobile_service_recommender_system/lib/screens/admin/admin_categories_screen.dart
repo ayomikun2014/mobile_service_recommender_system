@@ -45,8 +45,9 @@ class AdminCategoriesScreen extends ConsumerWidget {
           ),
           actions: [
             TextButton(
-                onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel'),
+            ),
             ElevatedButton(
               onPressed: name.text.trim().isEmpty
                   ? null
@@ -61,11 +62,16 @@ class AdminCategoriesScreen extends ConsumerWidget {
     if (save != true) return;
 
     try {
-      await ref.read(categoryRepositoryProvider).create(
+      await ref
+          .read(categoryRepositoryProvider)
+          .create(
             CategoryModel(
               // The shared table keys categories by slug, which is what the
               // bookings and artisan rows store in `category_id`.
-              id: name.text.trim().toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '_'),
+              id: name.text.trim().toLowerCase().replaceAll(
+                RegExp(r'[^a-z0-9]+'),
+                '_',
+              ),
               name: name.text.trim(),
               description: description.text.trim(),
               createdAt: DateTime.now(),
@@ -76,8 +82,7 @@ class AdminCategoriesScreen extends ConsumerWidget {
       if (context.mounted) _snack(context, 'Category added');
     } catch (e) {
       if (context.mounted) {
-        _snack(context,
-            'Could not add: ${AppError.message(e)}');
+        _snack(context, 'Could not add: ${AppError.message(e)}');
       }
     }
   }
@@ -89,7 +94,9 @@ class AdminCategoriesScreen extends ConsumerWidget {
     bool active,
   ) async {
     try {
-      await ref.read(categoryRepositoryProvider).update(
+      await ref
+          .read(categoryRepositoryProvider)
+          .update(
             CategoryModel(
               id: category.id,
               name: category.name,
@@ -102,13 +109,14 @@ class AdminCategoriesScreen extends ConsumerWidget {
       ref.invalidate(allCategoriesProvider);
       ref.invalidate(categoriesProvider);
       if (context.mounted) {
-        _snack(context,
-            active ? '${category.name} is live' : '${category.name} hidden');
+        _snack(
+          context,
+          active ? '${category.name} is live' : '${category.name} hidden',
+        );
       }
     } catch (e) {
       if (context.mounted) {
-        _snack(context,
-            'Could not update: ${AppError.message(e)}');
+        _snack(context, 'Could not update: ${AppError.message(e)}');
       }
     }
   }

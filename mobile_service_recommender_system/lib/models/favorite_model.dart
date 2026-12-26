@@ -27,13 +27,13 @@ class FavoriteModel {
   }
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'client_id': clientId,
-        'artisan_id': artisanId,
-        'artisan_name': artisanName,
-        'artisan_logo': artisanLogo,
-        'created_at': createdAt.toIso8601String(),
-      };
+    'id': id,
+    'client_id': clientId,
+    'artisan_id': artisanId,
+    'artisan_name': artisanName,
+    'artisan_logo': artisanLogo,
+    'created_at': createdAt.toIso8601String(),
+  };
 
   FavoriteModel copyWith({
     String? id,

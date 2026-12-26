@@ -7,8 +7,7 @@ import '../providers/core_providers.dart';
 export '../repositories/artisan_repository.dart' show ArtisanSearchFilters;
 
 class ArtisanSearchController extends StateNotifier<ArtisanSearchFilters> {
-  ArtisanSearchController(this._ref)
-      : super(const ArtisanSearchFilters());
+  ArtisanSearchController(this._ref) : super(const ArtisanSearchFilters());
 
   final Ref _ref;
 
@@ -48,8 +47,8 @@ class ArtisanSearchController extends StateNotifier<ArtisanSearchFilters> {
 
 final artisanSearchControllerProvider =
     StateNotifierProvider<ArtisanSearchController, ArtisanSearchFilters>((ref) {
-  return ArtisanSearchController(ref);
-});
+      return ArtisanSearchController(ref);
+    });
 
 final recentSearchesProvider = FutureProvider<List<String>>((ref) async {
   final storage = ref.watch(localStorageServiceProvider);

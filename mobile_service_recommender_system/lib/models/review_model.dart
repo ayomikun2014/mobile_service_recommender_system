@@ -37,17 +37,17 @@ class ReviewModel {
   }
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'booking_id': bookingId,
-        'client_id': clientId,
-        'artisan_id': artisanId,
-        'rating': rating,
-        'comment': comment,
-        'photo_urls': photos,
-        'client_name': clientName,
-        'created_at': createdAt.toIso8601String(),
-        'updated_at': DateTime.now().toIso8601String(),
-      };
+    'id': id,
+    'booking_id': bookingId,
+    'client_id': clientId,
+    'artisan_id': artisanId,
+    'rating': rating,
+    'comment': comment,
+    'photo_urls': photos,
+    'client_name': clientName,
+    'created_at': createdAt.toIso8601String(),
+    'updated_at': DateTime.now().toIso8601String(),
+  };
 
   static DateTime _parseDate(dynamic value) {
     if (value is DateTime) return value;
@@ -56,25 +56,25 @@ class ReviewModel {
   }
 
   static List<ReviewModel> demoForArtisan(String artisanId) => [
-        ReviewModel(
-          id: 'r1',
-          bookingId: 'b1',
-          clientId: 'c1',
-          artisanId: artisanId,
-          clientName: 'Jane D.',
-          rating: 5,
-          comment: 'Professional and on time.',
-          createdAt: DateTime.now().subtract(const Duration(days: 7)),
-        ),
-        ReviewModel(
-          id: 'r2',
-          bookingId: 'b2',
-          clientId: 'c2',
-          artisanId: artisanId,
-          clientName: 'Michael T.',
-          rating: 4,
-          comment: 'Great work, fair price.',
-          createdAt: DateTime.now().subtract(const Duration(days: 14)),
-        ),
-      ];
+    ReviewModel(
+      id: 'r1',
+      bookingId: 'b1',
+      clientId: 'c1',
+      artisanId: artisanId,
+      clientName: 'Jane D.',
+      rating: 5,
+      comment: 'Professional and on time.',
+      createdAt: DateTime.now().subtract(const Duration(days: 7)),
+    ),
+    ReviewModel(
+      id: 'r2',
+      bookingId: 'b2',
+      clientId: 'c2',
+      artisanId: artisanId,
+      clientName: 'Michael T.',
+      rating: 4,
+      comment: 'Great work, fair price.',
+      createdAt: DateTime.now().subtract(const Duration(days: 14)),
+    ),
+  ];
 }

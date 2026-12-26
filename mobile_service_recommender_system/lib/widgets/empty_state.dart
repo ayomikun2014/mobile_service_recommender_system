@@ -29,7 +29,11 @@ class EmptyState extends StatelessWidget {
           children: [
             Icon(icon, size: 72, color: scheme.outline),
             const SizedBox(height: 16),
-            Text(title, style: AppTextStyles.titleLarge(), textAlign: TextAlign.center),
+            Text(
+              title,
+              style: AppTextStyles.titleLarge(),
+              textAlign: TextAlign.center,
+            ),
             if (message != null) ...[
               const SizedBox(height: 8),
               Text(

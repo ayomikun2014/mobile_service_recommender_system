@@ -14,7 +14,9 @@ class ClientProfileScreen extends ConsumerWidget {
     // This screen showed a hardcoded "Demo Client" regardless of who was
     // signed in.
     final me = ref.watch(authStateProvider).valueOrNull;
-    final name = (me?.fullName.isNotEmpty ?? false) ? me!.fullName : 'Your profile';
+    final name = (me?.fullName.isNotEmpty ?? false)
+        ? me!.fullName
+        : 'Your profile';
     final email = me?.email ?? '';
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),

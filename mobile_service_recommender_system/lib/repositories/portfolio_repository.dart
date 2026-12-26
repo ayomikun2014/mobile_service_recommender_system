@@ -8,8 +8,9 @@ import '../services/supabase_service.dart';
 /// artisan posts here shows up in ArtisanHub and vice versa.
 class PortfolioRepository {
   PortfolioRepository({SupabaseClient? client})
-      : _client =
-            client ?? (SupabaseService.isDemoMode ? null : Supabase.instance.client);
+    : _client =
+          client ??
+          (SupabaseService.isDemoMode ? null : Supabase.instance.client);
 
   final SupabaseClient? _client;
   final Uuid _uuid = const Uuid();
@@ -87,9 +88,12 @@ class PortfolioRepository {
     final items = await listForArtisan(artisanId);
     final urls = items.expand((p) => p.allImages).take(20).toList();
 
-    await client.from('artisans').update({
-      'portfolio_urls': urls,
-      'updated_at': DateTime.now().toIso8601String(),
-    }).eq('id', artisanId);
+    await client
+        .from('artisans')
+        .update({
+          'portfolio_urls': urls,
+          'updated_at': DateTime.now().toIso8601String(),
+        })
+        .eq('id', artisanId);
   }
 }

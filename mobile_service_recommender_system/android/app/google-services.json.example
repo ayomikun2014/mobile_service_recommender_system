@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "316224267118",
+    "project_id": "fcm-token-771bc",
+    "storage_bucket": "fcm-token-771bc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:316224267118:android:08961fd23062e876c7977f",
+        "android_client_info": {
+          "package_name": "com.artisanhub.artisan_hub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "YOUR_FIREBASE_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:316224267118:android:40d43ea292fd17c6c7977f",
+        "android_client_info": {
+          "package_name": "com.msrs.mobile_service_recommender_system"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "YOUR_FIREBASE_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

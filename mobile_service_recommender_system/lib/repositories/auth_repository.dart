@@ -23,38 +23,39 @@ class AuthRepository {
         // user to the login screen over a dropped connection. Drop it and keep
         // whatever the last known session was.
         .handleError(
-      (Object e) => debugPrint('Ignoring transient auth stream error: $e'),
-      test: AppError.isTransient,
-    ).asyncMap((AuthState state) async {
-      final user = state.session?.user;
-      if (user == null) return null;
+          (Object e) => debugPrint('Ignoring transient auth stream error: $e'),
+          test: AppError.isTransient,
+        )
+        .asyncMap((AuthState state) async {
+          final user = state.session?.user;
+          if (user == null) return null;
 
-      // Prefer the `users` row — it is the authoritative record for role and
-      // suspension, both of which an admin can change after sign-up. Signup
-      // metadata would go stale.
-      try {
-        final row = await Supabase.instance.client
-            .from('users')
-            .select()
-            .eq('id', user.id)
-            .maybeSingle();
-        if (row != null) return UserModel.fromMap(row, id: user.id);
-      } catch (_) {
-        // Fall through to the metadata-based model below.
-      }
+          // Prefer the `users` row — it is the authoritative record for role and
+          // suspension, both of which an admin can change after sign-up. Signup
+          // metadata would go stale.
+          try {
+            final row = await Supabase.instance.client
+                .from('users')
+                .select()
+                .eq('id', user.id)
+                .maybeSingle();
+            if (row != null) return UserModel.fromMap(row, id: user.id);
+          } catch (_) {
+            // Fall through to the metadata-based model below.
+          }
 
-      final now = DateTime.now();
-      return UserModel(
-        uid: user.id,
-        email: user.email ?? '',
-        fullName: user.userMetadata?['full_name'] ?? '',
-        photoUrl: user.userMetadata?['avatar_url'],
-        role: user.userMetadata?['role'] ?? AppConstants.roleClient,
-        createdAt: now,
-        updatedAt: now,
-        isEmailVerified: user.emailConfirmedAt != null,
-      );
-    });
+          final now = DateTime.now();
+          return UserModel(
+            uid: user.id,
+            email: user.email ?? '',
+            fullName: user.userMetadata?['full_name'] ?? '',
+            photoUrl: user.userMetadata?['avatar_url'],
+            role: user.userMetadata?['role'] ?? AppConstants.roleClient,
+            createdAt: now,
+            updatedAt: now,
+            isEmailVerified: user.emailConfirmedAt != null,
+          );
+        });
   }
 
   UserModel? get currentDemoUser => _authService.demoUser;
@@ -67,16 +68,15 @@ class AuthRepository {
     String phone = '',
     double minPrice = 0,
     double maxPrice = 0,
-  }) =>
-      _authService.register(
-        email: email,
-        password: password,
-        displayName: displayName,
-        role: role,
-        phone: phone,
-        minPrice: minPrice,
-        maxPrice: maxPrice,
-      );
+  }) => _authService.register(
+    email: email,
+    password: password,
+    displayName: displayName,
+    role: role,
+    phone: phone,
+    minPrice: minPrice,
+    maxPrice: maxPrice,
+  );
 
   Future<UserModel> login({required String email, required String password}) =>
       _authService.login(email: email, password: password);

@@ -4,12 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/local_storage_service.dart';
 import 'core_providers.dart';
 
-final themeModeProvider = StateNotifierProvider<ThemeModeNotifier, ThemeMode>(
-  (ref) {
-    final storage = ref.watch(localStorageServiceProvider);
-    return ThemeModeNotifier(storage);
-  },
-);
+final themeModeProvider = StateNotifierProvider<ThemeModeNotifier, ThemeMode>((
+  ref,
+) {
+  final storage = ref.watch(localStorageServiceProvider);
+  return ThemeModeNotifier(storage);
+});
 
 /// Alias used by some screens / older imports.
 final themeProvider = themeModeProvider;

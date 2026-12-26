@@ -41,9 +41,11 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
       if (mounted) setState(() => _sent = true);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(
-                'Could not send reset email: ${AppError.message(e)}')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Could not send reset email: ${AppError.message(e)}'),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _loading = false);

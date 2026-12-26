@@ -12,15 +12,8 @@ import 'package:mobile_service_recommender_system/widgets/error_view.dart';
 /// Live chat thread backed by the shared `messages` table, so conversations
 /// are the same ones the companion ArtisanHub app sees.
 class ChatThreadScreen extends ConsumerStatefulWidget {
-  const ChatThreadScreen({
-    super.key,
-    this.threadId,
-    this.chatId,
-    this.title,
-  }) : assert(
-          threadId != null || chatId != null,
-          'Provide threadId or chatId',
-        );
+  const ChatThreadScreen({super.key, this.threadId, this.chatId, this.title})
+    : assert(threadId != null || chatId != null, 'Provide threadId or chatId');
 
   final String? threadId;
   final String? chatId;
@@ -76,7 +69,9 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     _input.clear();
 
     try {
-      await ref.read(chatRepositoryProvider).sendText(
+      await ref
+          .read(chatRepositoryProvider)
+          .sendText(
             chatId: widget.conversationId,
             senderId: senderId,
             text: text,
@@ -93,9 +88,9 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
       if (mounted) {
         // Give the text back rather than losing it.
         _input.text = text;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppError.message(e))),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(AppError.message(e))));
       }
     } finally {
       if (mounted) setState(() => _sending = false);
@@ -107,7 +102,9 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     final scheme = Theme.of(context).colorScheme;
     final me = ref.watch(authStateProvider).valueOrNull;
     final myId = me?.uid ?? '';
-    final messagesAsync = ref.watch(chatMessagesProvider(widget.conversationId));
+    final messagesAsync = ref.watch(
+      chatMessagesProvider(widget.conversationId),
+    );
 
     // Guarded so it only runs once per screen.
     _markReadOnce(myId);
@@ -136,8 +133,9 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
                     final MessageModel m = messages[i];
                     final isMine = m.senderId == myId;
                     return Align(
-                      alignment:
-                          isMine ? Alignment.centerRight : Alignment.centerLeft,
+                      alignment: isMine
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
                       child: Container(
                         margin: const EdgeInsets.only(bottom: 8),
                         padding: const EdgeInsets.symmetric(

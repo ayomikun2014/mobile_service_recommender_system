@@ -19,7 +19,8 @@ import 'category_provider.dart';
 final bookingsProvider = Provider<List<BookingModel>>((ref) {
   final user = ref.watch(authStateProvider).valueOrNull;
   if (user == null || user.uid.isEmpty) return const [];
-  final bookings = ref
+  final bookings =
+      ref
           .watch(bookingsForUserProvider((userId: user.uid, role: user.role)))
           .valueOrNull ??
       const <BookingModel>[];
@@ -43,19 +44,20 @@ final unsettledBookingsProvider = Provider<List<BookingModel>>((ref) {
 });
 
 /// Badge count for the unpaid tab.
-final unsettledBookingCountProvider =
-    Provider<int>((ref) => ref.watch(unsettledBookingsProvider).length);
+final unsettledBookingCountProvider = Provider<int>(
+  (ref) => ref.watch(unsettledBookingsProvider).length,
+);
 
 /// [bookingsProvider] with the loading state intact, for screens that would
 /// otherwise present an in-flight empty list as a real count of zero.
-final bookingsAsyncProvider =
-    Provider<AsyncValue<List<BookingModel>>>((ref) {
+final bookingsAsyncProvider = Provider<AsyncValue<List<BookingModel>>>((ref) {
   final user = ref.watch(authStateProvider).valueOrNull;
   if (user == null || user.uid.isEmpty) {
     return const AsyncValue<List<BookingModel>>.data([]);
   }
-  return ref
-      .watch(bookingsForUserProvider((userId: user.uid, role: user.role)));
+  return ref.watch(
+    bookingsForUserProvider((userId: user.uid, role: user.role)),
+  );
 });
 
 final bookingByIdProvider = Provider.family<BookingModel?, String>((ref, id) {

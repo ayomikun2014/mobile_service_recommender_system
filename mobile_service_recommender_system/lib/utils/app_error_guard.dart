@@ -108,10 +108,7 @@ class _FriendlyErrorBox extends StatelessWidget {
                 textAlign: TextAlign.center,
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: Color(0xFF5F6368),
-                ),
+                style: const TextStyle(fontSize: 13, color: Color(0xFF5F6368)),
               ),
             ],
           ),

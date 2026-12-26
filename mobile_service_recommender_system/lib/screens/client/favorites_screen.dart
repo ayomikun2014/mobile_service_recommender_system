@@ -19,7 +19,7 @@ class FavoritesScreen extends ConsumerWidget {
     final savedIds = me == null
         ? const <String>[]
         : (ref.watch(favoriteArtisanIdsProvider(me.uid)).valueOrNull ??
-            const <String>[]);
+              const <String>[]);
     final favorites = ref
         .watch(artisansListProvider)
         .where((a) => savedIds.contains(a.userId))
@@ -41,8 +41,9 @@ class FavoritesScreen extends ConsumerWidget {
                 child: ArtisanCard(
                   artisan: favorites[i],
                   width: double.infinity,
-                  onTap: () => context
-                      .push(AppRoutes.artisanDetailPath(favorites[i].id)),
+                  onTap: () => context.push(
+                    AppRoutes.artisanDetailPath(favorites[i].id),
+                  ),
                 ),
               ),
             ),

@@ -37,11 +37,7 @@ class AdminComplaintsScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(c.$2),
                   const SizedBox(height: 12),
-                  AppButton(
-                    label: 'Resolve',
-                    expand: false,
-                    onPressed: () {},
-                  ),
+                  AppButton(label: 'Resolve', expand: false, onPressed: () {}),
                 ],
               ),
             ),

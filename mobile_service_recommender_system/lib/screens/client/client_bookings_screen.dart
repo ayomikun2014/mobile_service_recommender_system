@@ -35,14 +35,8 @@ class ClientBookingsScreen extends ConsumerWidget {
         ),
         body: TabBarView(
           children: [
-            _BookingList(
-              bookings: bookings,
-              filter: (_) => true,
-            ),
-            _BookingList(
-              bookings: bookings,
-              filter: (s) => s == 'pending',
-            ),
+            _BookingList(bookings: bookings, filter: (_) => true),
+            _BookingList(bookings: bookings, filter: (s) => s == 'pending'),
             _BookingList(
               bookings: bookings,
               filter: (s) =>
@@ -51,13 +45,13 @@ class ClientBookingsScreen extends ConsumerWidget {
             _BookingList(
               bookings: bookings,
               filter: (s) =>
-                  s == 'completed' ||
-                  s == 'cancelled' ||
-                  s == 'rejected',
+                  s == 'completed' || s == 'cancelled' || s == 'rejected',
             ),
             // Completed work you still owe for.
             _BookingList(
-              bookings: bookings.where((b) => b.awaitsPaymentSettlement).toList(),
+              bookings: bookings
+                  .where((b) => b.awaitsPaymentSettlement)
+                  .toList(),
               filter: (_) => true,
               emptyTitle: 'Nothing outstanding',
               emptyMessage: 'Completed jobs awaiting payment appear here.',
@@ -87,8 +81,7 @@ class _BookingList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final filtered =
-        bookings.where((b) => filter(b.status)).toList();
+    final filtered = bookings.where((b) => filter(b.status)).toList();
     if (filtered.isEmpty) {
       return EmptyState(
         title: emptyTitle,

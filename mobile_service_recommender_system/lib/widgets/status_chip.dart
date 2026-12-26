@@ -11,21 +11,45 @@ class StatusChip extends StatelessWidget {
   ({Color bg, Color fg, String label}) _style() {
     switch (status.toLowerCase()) {
       case 'pending':
-        return (bg: AppColors.warningLight, fg: AppColors.warning, label: 'Pending');
+        return (
+          bg: AppColors.warningLight,
+          fg: AppColors.warning,
+          label: 'Pending',
+        );
       case 'accepted':
         return (bg: AppColors.infoLight, fg: AppColors.info, label: 'Accepted');
       case 'inprogress':
       case 'in_progress':
-        return (bg: AppColors.infoLight, fg: AppColors.info, label: 'In progress');
+        return (
+          bg: AppColors.infoLight,
+          fg: AppColors.info,
+          label: 'In progress',
+        );
       case 'completed':
-        return (bg: AppColors.successLight, fg: AppColors.success, label: 'Completed');
+        return (
+          bg: AppColors.successLight,
+          fg: AppColors.success,
+          label: 'Completed',
+        );
       case 'cancelled':
-        return (bg: AppColors.errorLight, fg: AppColors.error, label: 'Cancelled');
+        return (
+          bg: AppColors.errorLight,
+          fg: AppColors.error,
+          label: 'Cancelled',
+        );
       case 'rejected':
-        return (bg: AppColors.errorLight, fg: AppColors.error, label: 'Rejected');
+        return (
+          bg: AppColors.errorLight,
+          fg: AppColors.error,
+          label: 'Rejected',
+        );
       default:
         if (AppConstants.bookingStatuses.contains(status)) {
-          return (bg: AppColors.lightGray, fg: AppColors.darkGray, label: status);
+          return (
+            bg: AppColors.lightGray,
+            fg: AppColors.darkGray,
+            label: status,
+          );
         }
         return (bg: AppColors.lightGray, fg: AppColors.darkGray, label: status);
     }
@@ -40,10 +64,7 @@ class StatusChip extends StatelessWidget {
         color: s.bg,
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Text(
-        s.label,
-        style: AppTextStyles.labelSmall(color: s.fg),
-      ),
+      child: Text(s.label, style: AppTextStyles.labelSmall(color: s.fg)),
     );
   }
 }

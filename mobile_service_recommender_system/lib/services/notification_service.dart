@@ -19,8 +19,8 @@ class NotificationService {
   NotificationService({
     FirebaseMessaging? messaging,
     FlutterLocalNotificationsPlugin? localNotifications,
-  })  : _messaging = messaging ?? FirebaseMessaging.instance,
-        _local = localNotifications ?? FlutterLocalNotificationsPlugin();
+  }) : _messaging = messaging ?? FirebaseMessaging.instance,
+       _local = localNotifications ?? FlutterLocalNotificationsPlugin();
 
   final FirebaseMessaging _messaging;
   final FlutterLocalNotificationsPlugin _local;
@@ -61,13 +61,15 @@ class NotificationService {
     );
     await _local
         .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.createNotificationChannel(channel);
 
     if (!SupabaseService.isDemoMode) {
       try {
         FirebaseMessaging.onBackgroundMessage(
-            firebaseMessagingBackgroundHandler);
+          firebaseMessagingBackgroundHandler,
+        );
 
         await _messaging.requestPermission(
           alert: true,
@@ -78,15 +80,17 @@ class NotificationService {
         if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
           await _local
               .resolvePlatformSpecificImplementation<
-                  IOSFlutterLocalNotificationsPlugin>()
+                IOSFlutterLocalNotificationsPlugin
+              >()
               ?.requestPermissions(alert: true, badge: true, sound: true);
         }
 
         _cachedToken = await _messaging.getToken();
 
         FirebaseMessaging.onMessage.listen(_showFromRemoteMessage);
-        FirebaseMessaging.onMessageOpenedApp
-            .listen((m) => _routeFromData(m.data));
+        FirebaseMessaging.onMessageOpenedApp.listen(
+          (m) => _routeFromData(m.data),
+        );
 
         // Launched by tapping a notification while the app was closed — no
         // stream fires in that case.

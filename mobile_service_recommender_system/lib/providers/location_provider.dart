@@ -13,10 +13,10 @@ final positionStreamProvider = StreamProvider<Position>((ref) {
 
 final reverseGeocodeProvider =
     FutureProvider.family<String?, ({double lat, double lon})>((ref, coords) {
-  return ref
-      .watch(locationServiceProvider)
-      .reverseGeocode(coords.lat, coords.lon);
-});
+      return ref
+          .watch(locationServiceProvider)
+          .reverseGeocode(coords.lat, coords.lon);
+    });
 
 final locationPermissionProvider = FutureProvider<bool>((ref) async {
   return ref.watch(locationServiceProvider).requestPermission();

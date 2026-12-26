@@ -3,8 +3,11 @@ import 'package:intl/intl.dart';
 class Formatters {
   Formatters._();
 
-  static final NumberFormat _ngn =
-      NumberFormat.currency(locale: 'en_NG', symbol: '₦', decimalDigits: 0);
+  static final NumberFormat _ngn = NumberFormat.currency(
+    locale: 'en_NG',
+    symbol: '₦',
+    decimalDigits: 0,
+  );
 
   static String currency(num amount) => _ngn.format(amount);
 

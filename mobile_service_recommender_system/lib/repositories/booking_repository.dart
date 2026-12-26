@@ -4,8 +4,10 @@ import '../services/booking_service.dart';
 import 'notification_repository.dart';
 
 class BookingRepository {
-  BookingRepository(this._bookingService, {NotificationRepository? notifications})
-      : _notifications = notifications ?? NotificationRepository();
+  BookingRepository(
+    this._bookingService, {
+    NotificationRepository? notifications,
+  }) : _notifications = notifications ?? NotificationRepository();
 
   final BookingService _bookingService;
   final NotificationRepository _notifications;
@@ -58,7 +60,8 @@ class BookingRepository {
     await _notify(
       userId: booking.clientId,
       title: 'Booking accepted',
-      body: '${booking.artisanName} accepted your ${booking.serviceName} request.',
+      body:
+          '${booking.artisanName} accepted your ${booking.serviceName} request.',
       type: 'booking_accepted',
       bookingId: booking.id,
     );
@@ -70,7 +73,8 @@ class BookingRepository {
     await _notify(
       userId: booking.clientId,
       title: 'Booking declined',
-      body: '${booking.artisanName} could not take your ${booking.serviceName} request.',
+      body:
+          '${booking.artisanName} could not take your ${booking.serviceName} request.',
       type: 'booking_rejected',
       bookingId: booking.id,
     );
@@ -84,7 +88,8 @@ class BookingRepository {
     await _notify(
       userId: booking.artisanId,
       title: 'Booking cancelled',
-      body: '${booking.clientName} cancelled the ${booking.serviceName} booking.',
+      body:
+          '${booking.clientName} cancelled the ${booking.serviceName} booking.',
       type: 'booking_cancelled',
       bookingId: booking.id,
     );
@@ -96,7 +101,8 @@ class BookingRepository {
     await _notify(
       userId: booking.clientId,
       title: 'New time proposed',
-      body: '${booking.artisanName} proposed a new time for ${booking.serviceName}.',
+      body:
+          '${booking.artisanName} proposed a new time for ${booking.serviceName}.',
       type: 'booking_rescheduled',
       bookingId: booking.id,
     );
@@ -139,8 +145,11 @@ class BookingRepository {
     required double amount,
     required String proposedBy,
   }) async {
-    final booking = await _bookingService.proposePrice(id,
-        amount: amount, proposedBy: proposedBy);
+    final booking = await _bookingService.proposePrice(
+      id,
+      amount: amount,
+      proposedBy: proposedBy,
+    );
     // Whoever did not propose needs to respond to it.
     final target = proposedBy == booking.clientId
         ? booking.artisanId
@@ -148,7 +157,8 @@ class BookingRepository {
     await _notify(
       userId: target,
       title: 'Price change requested',
-      body: 'A new price of ${amount.toStringAsFixed(0)} was proposed for '
+      body:
+          'A new price of ${amount.toStringAsFixed(0)} was proposed for '
           '${booking.serviceName}.',
       type: 'booking_price_proposed',
       bookingId: booking.id,
@@ -164,7 +174,8 @@ class BookingRepository {
     await _notify(
       userId: proposer ?? booking.clientId,
       title: 'New price accepted',
-      body: '${booking.artisanName} accepted the new price for '
+      body:
+          '${booking.artisanName} accepted the new price for '
           '${booking.serviceName}.',
       type: 'booking_price_accepted',
       bookingId: booking.id,
@@ -179,7 +190,8 @@ class BookingRepository {
     await _notify(
       userId: proposer ?? booking.clientId,
       title: 'New price declined',
-      body: '${booking.artisanName} declined the new price for '
+      body:
+          '${booking.artisanName} declined the new price for '
           '${booking.serviceName}.',
       type: 'booking_price_declined',
       bookingId: booking.id,
@@ -193,15 +205,19 @@ class BookingRepository {
     String? channel,
     required double amount,
   }) async {
-    final booking = await _bookingService.recordPayment(id,
-        method: method, channel: channel, amount: amount);
+    final booking = await _bookingService.recordPayment(
+      id,
+      method: method,
+      channel: channel,
+      amount: amount,
+    );
     final isCash = method == 'cash';
     await _notify(
       userId: booking.artisanId,
       title: isCash ? 'Cash payment to confirm' : 'Payment received',
       body: isCash
           ? '${booking.clientName} marked this paid by cash — confirm the '
-              'amount.'
+                'amount.'
           : '${booking.clientName} paid ${amount.toStringAsFixed(0)}.',
       type: 'booking_payment',
       bookingId: booking.id,
@@ -214,12 +230,16 @@ class BookingRepository {
     required double amount,
     required String confirmedBy,
   }) async {
-    final booking = await _bookingService.confirmCashPayment(id,
-        amount: amount, confirmedBy: confirmedBy);
+    final booking = await _bookingService.confirmCashPayment(
+      id,
+      amount: amount,
+      confirmedBy: confirmedBy,
+    );
     await _notify(
       userId: booking.clientId,
       title: 'Payment confirmed',
-      body: '${booking.artisanName} confirmed your payment for '
+      body:
+          '${booking.artisanName} confirmed your payment for '
           '${booking.serviceName}.',
       type: 'booking_payment_confirmed',
       bookingId: booking.id,
@@ -227,17 +247,9 @@ class BookingRepository {
     return booking;
   }
 
-
-
   Stream<List<BookingModel>> streamByRole({
-
     required String userId,
 
     required String role,
-
-  }) =>
-
-      _bookingService.streamByRole(userId: userId, role: role);
-
+  }) => _bookingService.streamByRole(userId: userId, role: role);
 }
-

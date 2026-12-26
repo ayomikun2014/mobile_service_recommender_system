@@ -10,12 +10,18 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 void main() {
   group('network', () {
     test('no connection', () {
-      expect(AppError.message(const SocketException('Failed host lookup')),
-          AppError.offline);
+      expect(
+        AppError.message(const SocketException('Failed host lookup')),
+        AppError.offline,
+      );
     });
     test('host lookup failure arriving as plain text', () {
-      expect(AppError.message('Failed host lookup: your-project-ref.supabase.co'),
-          AppError.offline);
+      expect(
+        AppError.message(
+          'Failed host lookup: your-project-ref.supabase.co',
+        ),
+        AppError.offline,
+      );
     });
     test('timeout', () {
       expect(AppError.message(TimeoutException('x')), AppError.timeout);
@@ -29,20 +35,28 @@ void main() {
       expect(msg('Invalid login credentials'), 'Incorrect email or password.');
     });
     test('unconfirmed email', () {
-      expect(msg('Email not confirmed'),
-          'Please confirm your email address, then sign in.');
+      expect(
+        msg('Email not confirmed'),
+        'Please confirm your email address, then sign in.',
+      );
     });
     test('duplicate account', () {
-      expect(msg('User already registered'),
-          'An account with this email already exists. Try signing in.');
+      expect(
+        msg('User already registered'),
+        'An account with this email already exists. Try signing in.',
+      );
     });
     test('weak password', () {
-      expect(msg('Password should be at least 6 characters'),
-          'Your password is too short. Use at least 6 characters.');
+      expect(
+        msg('Password should be at least 6 characters'),
+        'Your password is too short. Use at least 6 characters.',
+      );
     });
     test('rate limited', () {
-      expect(msg('Email rate limit exceeded'),
-          'Too many attempts. Please wait a moment and try again.');
+      expect(
+        msg('Email rate limit exceeded'),
+        'Too many attempts. Please wait a moment and try again.',
+      );
     });
   });
 
@@ -51,12 +65,18 @@ void main() {
         AppError.message(PostgrestException(message: m, code: code));
 
     test('duplicate row', () => expect(msg('23505'), 'That already exists.'));
-    test('permission denied', () =>
-        expect(msg('42501'), 'You do not have permission to do that.'));
-    test('missing row', () =>
-        expect(msg('PGRST116'), 'We could not find that record.'));
-    test('expired session', () =>
-        expect(msg('PGRST301'), AppError.sessionExpired));
+    test(
+      'permission denied',
+      () => expect(msg('42501'), 'You do not have permission to do that.'),
+    );
+    test(
+      'missing row',
+      () => expect(msg('PGRST116'), 'We could not find that record.'),
+    );
+    test(
+      'expired session',
+      () => expect(msg('PGRST301'), AppError.sessionExpired),
+    );
   });
 
   group('nothing technical leaks', () {
@@ -86,8 +106,10 @@ void main() {
 
   group('our own wording is preserved', () {
     test('a short message we wrote survives intact', () {
-      expect(AppError.message(Exception('Booking not found')),
-          'Booking not found');
+      expect(
+        AppError.message(Exception('Booking not found')),
+        'Booking not found',
+      );
     });
   });
 
@@ -95,7 +117,8 @@ void main() {
     // The exact failure from the crash log: Supabase refreshes the access
     // token on a background timer and the device has no network.
     final retryable = AuthRetryableFetchException(
-      message: 'ClientException with SocketException: Failed host lookup: '
+      message:
+          'ClientException with SocketException: Failed host lookup: '
           "'your-project-ref.supabase.co' (OS Error: No address associated "
           'with hostname, errno = 7)',
     );
@@ -125,9 +148,7 @@ void main() {
 
     test('a server fault is transient', () {
       expect(
-        AppError.isTransient(
-          PostgrestException(message: 'boom', code: '500'),
-        ),
+        AppError.isTransient(PostgrestException(message: 'boom', code: '500')),
         isTrue,
       );
     });
@@ -150,18 +171,22 @@ void main() {
 
   group('schema faults are not something a user can fix', () {
     test('missing column says nothing about columns', () {
-      final out = AppError.message(PostgrestException(
-        message: "column bookings.reschedule_note does not exist",
-        code: '42703',
-      ));
+      final out = AppError.message(
+        PostgrestException(
+          message: "column bookings.reschedule_note does not exist",
+          code: '42703',
+        ),
+      );
       expect(out, AppError.generic);
     });
 
     test('empty string into a uuid column', () {
-      final out = AppError.message(PostgrestException(
-        message: 'invalid input syntax for type uuid: ""',
-        code: '22P02',
-      ));
+      final out = AppError.message(
+        PostgrestException(
+          message: 'invalid input syntax for type uuid: ""',
+          code: '22P02',
+        ),
+      );
       expect(out, 'Some of those details are not valid.');
     });
   });
@@ -169,8 +194,9 @@ void main() {
   group('storage', () {
     test('an RLS rejection on upload is phrased as permission', () {
       expect(
-        AppError.message(const StorageException(
-            'new row violates row-level security policy')),
+        AppError.message(
+          const StorageException('new row violates row-level security policy'),
+        ),
         'You do not have permission to upload that.',
       );
     });

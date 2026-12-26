@@ -10,7 +10,7 @@ import 'firebase_service.dart';
 /// Set [paystackSecretKey] and enable [useLivePaystack] for production.
 class PaymentService {
   PaymentService({http.Client? client, this.paystackSecretKey = ''})
-      : _client = client ?? http.Client();
+    : _client = client ?? http.Client();
 
   final http.Client _client;
   final String paystackSecretKey;
@@ -43,7 +43,9 @@ class PaymentService {
   }
 
   Future<PaymentModel> verifyPayment(String reference) async {
-    if (FirebaseService.isDemoMode || !useLivePaystack || paystackSecretKey.isEmpty) {
+    if (FirebaseService.isDemoMode ||
+        !useLivePaystack ||
+        paystackSecretKey.isEmpty) {
       return PaymentModel(
         id: _uuid.v4(),
         bookingId: '',
@@ -67,7 +69,9 @@ class PaymentService {
     );
 
     if (response.statusCode != 200) {
-      throw Exception('We could not confirm that payment. If money left your account, contact support before paying again.');
+      throw Exception(
+        'We could not confirm that payment. If money left your account, contact support before paying again.',
+      );
     }
 
     final body = jsonDecode(response.body) as Map<String, dynamic>;

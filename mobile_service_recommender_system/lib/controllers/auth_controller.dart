@@ -20,7 +20,9 @@ class AuthController {
     _ref.read(authControllerLoadingProvider.notifier).state = true;
     _ref.read(authErrorProvider.notifier).state = null;
     try {
-      final user = await _ref.read(authRepositoryProvider).register(
+      final user = await _ref
+          .read(authRepositoryProvider)
+          .register(
             email: email,
             password: password,
             displayName: displayName,
@@ -43,10 +45,9 @@ class AuthController {
     _ref.read(authControllerLoadingProvider.notifier).state = true;
     _ref.read(authErrorProvider.notifier).state = null;
     try {
-      return await _ref.read(authRepositoryProvider).login(
-            email: email,
-            password: password,
-          );
+      return await _ref
+          .read(authRepositoryProvider)
+          .login(email: email, password: password);
     } catch (e) {
       _ref.read(authErrorProvider.notifier).state = AppError.message(e);
       rethrow;
@@ -68,7 +69,8 @@ class AuthController {
     await notificationService.initialize();
     await notificationService.saveToken(
       userId,
-      (token) => _ref.read(userRepositoryProvider).updateFcmToken(userId, token),
+      (token) =>
+          _ref.read(userRepositoryProvider).updateFcmToken(userId, token),
     );
   }
 }

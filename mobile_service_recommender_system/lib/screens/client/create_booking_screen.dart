@@ -107,7 +107,9 @@ class _CreateBookingScreenState extends ConsumerState<CreateBookingScreen> {
       // Persist to the shared `bookings` table, so the request shows up for
       // the artisan in both apps.
       final now = DateTime.now();
-      final created = await ref.read(bookingRepositoryProvider).create(
+      final created = await ref
+          .read(bookingRepositoryProvider)
+          .create(
             BookingModel(
               id: '',
               clientId: me.uid,
@@ -134,17 +136,20 @@ class _CreateBookingScreenState extends ConsumerState<CreateBookingScreen> {
         final urls = <String>[];
         for (final file in _images) {
           try {
-            urls.add(await storage.uploadBookingImage(
-                bookingId: created.id, file: file));
+            urls.add(
+              await storage.uploadBookingImage(
+                bookingId: created.id,
+                file: file,
+              ),
+            );
           } catch (_) {
             // One bad photo should not lose the booking.
           }
         }
         if (urls.isNotEmpty) {
-          await ref.read(bookingRepositoryProvider).attachImages(
-                created.id,
-                urls,
-              );
+          await ref
+              .read(bookingRepositoryProvider)
+              .attachImages(created.id, urls);
         }
       }
 
@@ -153,8 +158,10 @@ class _CreateBookingScreenState extends ConsumerState<CreateBookingScreen> {
       _showMessage('Booking request sent');
     } catch (e) {
       if (mounted) {
-        _showMessage('Could not send booking: '
-            '${AppError.message(e)}');
+        _showMessage(
+          'Could not send booking: '
+          '${AppError.message(e)}',
+        );
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -208,8 +215,10 @@ class _CreateBookingScreenState extends ConsumerState<CreateBookingScreen> {
               const SizedBox(height: 16),
               Align(
                 alignment: Alignment.centerLeft,
-                child: Text('Photos (optional)',
-                    style: AppTextStyles.titleSmall()),
+                child: Text(
+                  'Photos (optional)',
+                  style: AppTextStyles.titleSmall(),
+                ),
               ),
               const SizedBox(height: 8),
               if (_images.isNotEmpty) ...[
@@ -223,8 +232,12 @@ class _CreateBookingScreenState extends ConsumerState<CreateBookingScreen> {
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(10),
-                          child: Image.file(_images[i],
-                              width: 100, height: 100, fit: BoxFit.cover),
+                          child: Image.file(
+                            _images[i],
+                            width: 100,
+                            height: 100,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                         Positioned(
                           top: 2,
@@ -245,9 +258,11 @@ class _CreateBookingScreenState extends ConsumerState<CreateBookingScreen> {
               OutlinedButton.icon(
                 onPressed: _pickImages,
                 icon: const Icon(Icons.add_photo_alternate_outlined),
-                label: Text(_images.isEmpty
-                    ? 'Add photos of the job'
-                    : 'Add more photos (${_images.length})'),
+                label: Text(
+                  _images.isEmpty
+                      ? 'Add photos of the job'
+                      : 'Add more photos (${_images.length})',
+                ),
               ),
               const SizedBox(height: 24),
               AppButton(

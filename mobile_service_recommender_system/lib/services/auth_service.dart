@@ -9,7 +9,9 @@ import 'supabase_service.dart';
 
 class AuthService {
   AuthService({SupabaseClient? client})
-      : _client = client ?? (SupabaseService.isDemoMode ? null : Supabase.instance.client);
+    : _client =
+          client ??
+          (SupabaseService.isDemoMode ? null : Supabase.instance.client);
 
   final SupabaseClient? _client;
 
@@ -78,7 +80,8 @@ class AuthService {
       // Nothing downstream can write without a session, and the caller needs
       // to know rather than landing on an empty home screen.
       throw Exception(
-          'Account created — please confirm your email, then sign in.');
+        'Account created — please confirm your email, then sign in.',
+      );
     }
 
     final userModel = UserModel(
@@ -171,8 +174,11 @@ class AuthService {
     final now = DateTime.now();
 
     try {
-      final profileSnap =
-          await client.from('users').select().eq('id', user.id).maybeSingle();
+      final profileSnap = await client
+          .from('users')
+          .select()
+          .eq('id', user.id)
+          .maybeSingle();
       if (profileSnap != null) {
         return UserModel.fromMap(profileSnap, id: user.id);
       }

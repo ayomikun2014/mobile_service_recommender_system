@@ -73,19 +73,20 @@ class _ClientSearchScreenState extends ConsumerState<ClientSearchScreen> {
                 initialCategoryId: _categoryId,
                 initialMaxDistance: _maxDistance,
                 initialMinRating: _minRating,
-                onApply: ({
-                  categoryId,
-                  maxDistanceKm,
-                  minRating,
-                  verifiedOnly = false,
-                }) {
-                  setState(() {
-                    _categoryId = categoryId;
-                    _maxDistance = maxDistanceKm ?? 25;
-                    _minRating = minRating ?? 0;
-                    _verifiedOnly = verifiedOnly;
-                  });
-                },
+                onApply:
+                    ({
+                      categoryId,
+                      maxDistanceKm,
+                      minRating,
+                      verifiedOnly = false,
+                    }) {
+                      setState(() {
+                        _categoryId = categoryId;
+                        _maxDistance = maxDistanceKm ?? 25;
+                        _minRating = minRating ?? 0;
+                        _verifiedOnly = verifiedOnly;
+                      });
+                    },
               ),
             ),
           ),
@@ -106,8 +107,9 @@ class _ClientSearchScreenState extends ConsumerState<ClientSearchScreen> {
                         child: ArtisanCard(
                           artisan: artisan,
                           width: double.infinity,
-                          onTap: () => context
-                              .push(AppRoutes.artisanDetailPath(artisan.id)),
+                          onTap: () => context.push(
+                            AppRoutes.artisanDetailPath(artisan.id),
+                          ),
                         ),
                       );
                     },

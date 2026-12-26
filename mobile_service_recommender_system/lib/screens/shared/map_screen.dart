@@ -6,11 +6,7 @@ import 'package:mobile_service_recommender_system/theme/app_text_styles.dart';
 /// Map view using [FlutterMap] (no Google Maps API key required).
 /// Alternative: use `google_maps_flutter` with an API key for native Google Maps.
 class MapScreen extends StatelessWidget {
-  const MapScreen({
-    super.key,
-    this.artisanLat,
-    this.artisanLng,
-  });
+  const MapScreen({super.key, this.artisanLat, this.artisanLng});
 
   final double? artisanLat;
   final double? artisanLng;
@@ -27,10 +23,7 @@ class MapScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Map')),
       body: FlutterMap(
-        options: MapOptions(
-          initialCenter: center,
-          initialZoom: 13,
-        ),
+        options: MapOptions(initialCenter: center, initialZoom: 13),
         children: [
           TileLayer(
             urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',

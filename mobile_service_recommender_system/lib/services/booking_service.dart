@@ -9,7 +9,9 @@ import 'supabase_service.dart';
 
 class BookingService {
   BookingService({SupabaseClient? client})
-      : _client = client ?? (SupabaseService.isDemoMode ? null : Supabase.instance.client);
+    : _client =
+          client ??
+          (SupabaseService.isDemoMode ? null : Supabase.instance.client);
 
   final SupabaseClient? _client;
   final Uuid _uuid = const Uuid();
@@ -54,8 +56,9 @@ class BookingService {
         .select('images')
         .eq('id', bookingId)
         .maybeSingle();
-    final current =
-        List<String>.from((existing?['images'] as List?) ?? const []);
+    final current = List<String>.from(
+      (existing?['images'] as List?) ?? const [],
+    );
 
     final res = await client
         .from('bookings')
@@ -97,13 +100,20 @@ class BookingService {
       return _demoBookings[idx];
     }
 
-    await client.from('bookings').update({
-      // Shared column is `date_time`.
-      'date_time': newTime.toIso8601String(),
-      'updated_at': DateTime.now().toIso8601String(),
-    }).eq('id', bookingId);
+    await client
+        .from('bookings')
+        .update({
+          // Shared column is `date_time`.
+          'date_time': newTime.toIso8601String(),
+          'updated_at': DateTime.now().toIso8601String(),
+        })
+        .eq('id', bookingId);
 
-    final res = await client.from('bookings').select().eq('id', bookingId).single();
+    final res = await client
+        .from('bookings')
+        .select()
+        .eq('id', bookingId)
+        .single();
     return BookingModel.fromMap(res, id: res['id']);
   }
 
@@ -119,12 +129,19 @@ class BookingService {
       return _demoBookings[idx];
     }
 
-    await client.from('bookings').update({
-      'status': status,
-      'updated_at': DateTime.now().toIso8601String(),
-    }).eq('id', bookingId);
+    await client
+        .from('bookings')
+        .update({
+          'status': status,
+          'updated_at': DateTime.now().toIso8601String(),
+        })
+        .eq('id', bookingId);
 
-    final res = await client.from('bookings').select().eq('id', bookingId).single();
+    final res = await client
+        .from('bookings')
+        .select()
+        .eq('id', bookingId)
+        .single();
     return BookingModel.fromMap(res, id: res['id']);
   }
 
@@ -143,13 +160,18 @@ class BookingService {
       return Stream.value(filtered);
     }
 
-    final column = role == AppConstants.roleArtisan ? 'artisan_id' : 'client_id';
+    final column = role == AppConstants.roleArtisan
+        ? 'artisan_id'
+        : 'client_id';
 
     return client
         .from('bookings')
         .stream(primaryKey: ['id'])
         .eq(column, userId)
-        .map((list) => list.map((d) => BookingModel.fromMap(d, id: d['id'])).toList());
+        .map(
+          (list) =>
+              list.map((d) => BookingModel.fromMap(d, id: d['id'])).toList(),
+        );
   }
 
   // ── Price negotiation ──────────────────────────────────────────────────
@@ -161,11 +183,10 @@ class BookingService {
     String bookingId, {
     required double amount,
     required String proposedBy,
-  }) =>
-      _patch(bookingId, {
-        'proposed_price': amount,
-        'proposed_price_by': proposedBy,
-      });
+  }) => _patch(bookingId, {
+    'proposed_price': amount,
+    'proposed_price_by': proposedBy,
+  });
 
   /// Artisan accepts the counter-offer — it becomes the agreed price.
   Future<BookingModel> acceptProposedPrice(String bookingId) async {
@@ -180,10 +201,8 @@ class BookingService {
   }
 
   /// Artisan rejects the counter-offer — the original quote stands.
-  Future<BookingModel> declineProposedPrice(String bookingId) => _patch(
-        bookingId,
-        {'proposed_price': null, 'proposed_price_by': null},
-      );
+  Future<BookingModel> declineProposedPrice(String bookingId) =>
+      _patch(bookingId, {'proposed_price': null, 'proposed_price_by': null});
 
   /// Artisan sets or updates the agreed price.
   Future<BookingModel> setPrice(String bookingId, double amount) =>
@@ -266,7 +285,10 @@ class BookingService {
 
   /// Adds a settled payment to the artisan's running earnings total.
   Future<void> _creditArtisan(
-      SupabaseClient client, String artisanId, double amount) async {
+    SupabaseClient client,
+    String artisanId,
+    double amount,
+  ) async {
     try {
       final row = await client
           .from('artisans')
@@ -274,10 +296,13 @@ class BookingService {
           .eq('id', artisanId)
           .maybeSingle();
       final earnings = ((row?['total_earnings'] as num?) ?? 0).toDouble();
-      await client.from('artisans').update({
-        'total_earnings': earnings + amount,
-        'updated_at': DateTime.now().toIso8601String(),
-      }).eq('id', artisanId);
+      await client
+          .from('artisans')
+          .update({
+            'total_earnings': earnings + amount,
+            'updated_at': DateTime.now().toIso8601String(),
+          })
+          .eq('id', artisanId);
     } catch (_) {
       // Earnings are a running tally — never fail the payment over them.
     }
@@ -289,7 +314,9 @@ class BookingService {
 
   /// Applies [data] to a booking and returns the refreshed row.
   Future<BookingModel> _patch(
-      String bookingId, Map<String, dynamic> data) async {
+    String bookingId,
+    Map<String, dynamic> data,
+  ) async {
     final client = _client;
     if (SupabaseService.isDemoMode || client == null) {
       final idx = _demoBookings.indexWhere((b) => b.id == bookingId);
@@ -305,13 +332,16 @@ class BookingService {
       return _demoBookings[idx];
     }
 
-    await client.from('bookings').update({
-      ...data,
-      'updated_at': DateTime.now().toIso8601String(),
-    }).eq('id', bookingId);
+    await client
+        .from('bookings')
+        .update({...data, 'updated_at': DateTime.now().toIso8601String()})
+        .eq('id', bookingId);
 
-    final res =
-        await client.from('bookings').select().eq('id', bookingId).single();
+    final res = await client
+        .from('bookings')
+        .select()
+        .eq('id', bookingId)
+        .single();
     return BookingModel.fromMap(res, id: res['id']);
   }
 
@@ -324,7 +354,11 @@ class BookingService {
         return null;
       }
     }
-    final res = await client.from('bookings').select().eq('id', id).maybeSingle();
+    final res = await client
+        .from('bookings')
+        .select()
+        .eq('id', id)
+        .maybeSingle();
     if (res == null) return null;
     return BookingModel.fromMap(res, id: res['id']);
   }

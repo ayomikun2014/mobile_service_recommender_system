@@ -6,7 +6,9 @@ import '../services/supabase_service.dart';
 
 class NotificationRepository {
   NotificationRepository({SupabaseClient? client})
-      : _client = client ?? (SupabaseService.isDemoMode ? null : Supabase.instance.client);
+    : _client =
+          client ??
+          (SupabaseService.isDemoMode ? null : Supabase.instance.client);
 
   final SupabaseClient? _client;
   final List<NotificationModel> _demoNotifications = [];
@@ -51,7 +53,9 @@ class NotificationRepository {
         .stream(primaryKey: ['id'])
         .eq('user_id', userId)
         .map((list) {
-          final items = list.map((d) => NotificationModel.fromMap(d, id: d['id'])).toList();
+          final items = list
+              .map((d) => NotificationModel.fromMap(d, id: d['id']))
+              .toList();
           items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
           return items;
         });
@@ -105,6 +109,9 @@ class NotificationRepository {
       return;
     }
 
-    await client.from('notifications').update({'is_read': true}).eq('id', notificationId);
+    await client
+        .from('notifications')
+        .update({'is_read': true})
+        .eq('id', notificationId);
   }
 }

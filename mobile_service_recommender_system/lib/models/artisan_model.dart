@@ -26,7 +26,8 @@ class ServiceItem {
       id: map['id'] as String? ?? '',
       name: map['name'] as String? ?? '',
       categoryId: (map['categoryId'] ?? map['category_id']) as String? ?? '',
-      categoryName: (map['categoryName'] ?? map['category_name']) as String? ?? '',
+      categoryName:
+          (map['categoryName'] ?? map['category_name']) as String? ?? '',
       price: (map['price'] as num?)?.toDouble() ?? 0,
       description: map['description'] as String? ?? '',
       unit: map['unit'] as String? ?? 'job',
@@ -34,14 +35,14 @@ class ServiceItem {
   }
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'name': name,
-        'category_id': categoryId,
-        'category_name': categoryName,
-        'price': price,
-        'description': description,
-        'unit': unit,
-      };
+    'id': id,
+    'name': name,
+    'category_id': categoryId,
+    'category_name': categoryName,
+    'price': price,
+    'description': description,
+    'unit': unit,
+  };
 
   ServiceItem copyWith({
     String? id,
@@ -153,6 +154,7 @@ class ArtisanModel {
     }
     return '${Formatters.currency(basePrice)} - ${Formatters.currency(maxPrice)}';
   }
+
   int get reviewCount => totalReviews;
   String? get bio => description.isEmpty ? null : description;
   String get categoryId =>
@@ -178,17 +180,26 @@ class ArtisanModel {
     final status = map['status'] as String? ?? 'pending';
     return ArtisanModel(
       // The shared table keys artisans by their user id, so `id` IS the uid.
-      userId: id ?? (map['id'] ?? map['userId'] ?? map['user_id']) as String? ?? '',
-      businessName: (map['businessName'] ?? map['business_name']) as String? ?? '',
-      description: (map['service_description'] ?? map['description']) as String? ?? '',
-      logoUrl: (map['photo_url'] ?? map['logoUrl'] ?? map['logo_url']) as String?,
+      userId:
+          id ?? (map['id'] ?? map['userId'] ?? map['user_id']) as String? ?? '',
+      businessName:
+          (map['businessName'] ?? map['business_name']) as String? ?? '',
+      description:
+          (map['service_description'] ?? map['description']) as String? ?? '',
+      logoUrl:
+          (map['photo_url'] ?? map['logoUrl'] ?? map['logo_url']) as String?,
       galleryImages: List<String>.from(
-          map['portfolio_urls'] ?? map['galleryImages'] ?? map['gallery_images'] ?? const []),
+        map['portfolio_urls'] ??
+            map['galleryImages'] ??
+            map['gallery_images'] ??
+            const [],
+      ),
       // Fall back to the companion app's single category. Use `category_id`
       // (the slug, e.g. `pop_installer`) rather than `trade` (the display
       // name) — the recommendation engine matches these against booking
       // `category_id`s and the categories table, which are both slugs.
-      categories: List<String>.from(map['categories'] as List? ?? const []).isNotEmpty
+      categories:
+          List<String>.from(map['categories'] as List? ?? const []).isNotEmpty
           ? List<String>.from(map['categories'] as List)
           : [
               if ((map['category_id'] as String? ?? '').isNotEmpty)
@@ -202,92 +213,105 @@ class ArtisanModel {
           .map((e) => ServiceItem.fromMap(Map<String, dynamic>.from(e as Map)))
           .toList(),
       yearsOfExperience:
-          ((map['years_of_experience'] ?? map['yearsOfExperience'] ?? map['experience_years'])
+          ((map['years_of_experience'] ??
+                      map['yearsOfExperience'] ??
+                      map['experience_years'])
                   as num?)
               ?.toInt() ??
-              0,
-      certificates:
-          List<String>.from(map['skills'] ?? map['certificates'] ?? const []),
+          0,
+      certificates: List<String>.from(
+        map['skills'] ?? map['certificates'] ?? const [],
+      ),
       isAvailable: (map['isAvailable'] ?? map['is_available']) as bool? ?? true,
       isVerified: (map['isVerified'] ?? map['is_verified']) as bool? ?? false,
       // No `is_approved` column — approval is expressed by the status.
-      isApproved: (map['isApproved'] ?? map['is_approved']) as bool? ??
+      isApproved:
+          (map['isApproved'] ?? map['is_approved']) as bool? ??
           (status == 'approved'),
       status: status,
       averageRating:
-          ((map['rating_avg'] ?? map['averageRating'] ?? map['average_rating']) as num?)
-                  ?.toDouble() ??
-              0,
+          ((map['rating_avg'] ?? map['averageRating'] ?? map['average_rating'])
+                  as num?)
+              ?.toDouble() ??
+          0,
       totalReviews:
-          ((map['rating_count'] ?? map['totalReviews'] ?? map['total_reviews']) as num?)
-                  ?.toInt() ??
-              0,
-      totalBookings:
-          ((map['totalBookings'] ?? map['total_bookings']) as num?)?.toInt() ?? 0,
-      completedJobs:
-          ((map['completed_bookings'] ?? map['completedJobs'] ?? map['completed_jobs'])
+          ((map['rating_count'] ?? map['totalReviews'] ?? map['total_reviews'])
                   as num?)
               ?.toInt() ??
-              0,
+          0,
+      totalBookings:
+          ((map['totalBookings'] ?? map['total_bookings']) as num?)?.toInt() ??
+          0,
+      completedJobs:
+          ((map['completed_bookings'] ??
+                      map['completedJobs'] ??
+                      map['completed_jobs'])
+                  as num?)
+              ?.toInt() ??
+          0,
       totalEarnings:
-          ((map['total_earnings'] ?? map['totalEarnings']) as num?)?.toDouble() ??
-              0,
-      maxPrice: ((map['max_price'] ?? map['maxPrice']) as num?)?.toDouble() ?? 0,
+          ((map['total_earnings'] ?? map['totalEarnings']) as num?)
+              ?.toDouble() ??
+          0,
+      maxPrice:
+          ((map['max_price'] ?? map['maxPrice']) as num?)?.toDouble() ?? 0,
       basePrice:
           ((map['min_price'] ?? map['basePrice'] ?? map['base_price']) as num?)
-                  ?.toDouble() ??
-              0,
+              ?.toDouble() ??
+          0,
       latitude: (map['latitude'] as num?)?.toDouble() ?? 0,
       longitude: (map['longitude'] as num?)?.toDouble() ?? 0,
       address: map['address'] as String? ?? '',
       city: map['city'] as String? ?? '',
       bankName: (map['bank_name'] ?? map['bankName']) as String? ?? '',
       bankAccountNumber:
-          (map['bank_account_number'] ?? map['bankAccountNumber']) as String? ?? '',
+          (map['bank_account_number'] ?? map['bankAccountNumber']) as String? ??
+          '',
       bankAccountName:
           (map['bank_account_name'] ?? map['bankAccountName']) as String? ?? '',
       // No `last_active_at` column on the shared table; updated_at is the
       // closest equivalent both apps maintain.
       lastActiveAt: _parseDate(
-          map['lastActiveAt'] ?? map['last_active_at'] ?? map['updated_at']),
+        map['lastActiveAt'] ?? map['last_active_at'] ?? map['updated_at'],
+      ),
       createdAt: _parseDate(map['createdAt'] ?? map['created_at']),
     );
   }
 
   Map<String, dynamic> toMap() => {
-        'id': userId,
-        'business_name': businessName,
-        'service_description': description,
-        'photo_url': logoUrl,
-        'portfolio_urls': galleryImages,
-        'categories': categories,
-        // Keep the companion app's single-trade fields in step with the first
-        // category so its listings/search still render this artisan: `trade`
-        // is the display name, `category_id` the slug.
-        if (categories.isNotEmpty) 'trade': _prettify(categories.first),
-        if (categories.isNotEmpty) 'category_id': categories.first.toLowerCase(),
-        'skills': certificates,
-        'years_of_experience': yearsOfExperience,
-        'is_available': isAvailable,
-        'is_verified': isVerified,
-        'status': status,
-        'rating_avg': averageRating,
-        'rating_count': totalReviews,
-        'total_bookings': totalBookings,
-        'completed_bookings': completedJobs,
-        'total_earnings': totalEarnings,
-        'min_price': basePrice,
-        'max_price': maxPrice,
-        'latitude': latitude,
-        'longitude': longitude,
-        'address': address,
-        'city': city,
-        'bank_name': bankName,
-        'bank_account_number': bankAccountNumber,
-        'bank_account_name': bankAccountName,
-        'created_at': createdAt.toIso8601String(),
-        'updated_at': DateTime.now().toIso8601String(),
-      };
+    'id': userId,
+    'business_name': businessName,
+    'service_description': description,
+    'photo_url': logoUrl,
+    'portfolio_urls': galleryImages,
+    'categories': categories,
+    // Keep the companion app's single-trade fields in step with the first
+    // category so its listings/search still render this artisan: `trade`
+    // is the display name, `category_id` the slug.
+    if (categories.isNotEmpty) 'trade': _prettify(categories.first),
+    if (categories.isNotEmpty) 'category_id': categories.first.toLowerCase(),
+    'skills': certificates,
+    'years_of_experience': yearsOfExperience,
+    'is_available': isAvailable,
+    'is_verified': isVerified,
+    'status': status,
+    'rating_avg': averageRating,
+    'rating_count': totalReviews,
+    'total_bookings': totalBookings,
+    'completed_bookings': completedJobs,
+    'total_earnings': totalEarnings,
+    'min_price': basePrice,
+    'max_price': maxPrice,
+    'latitude': latitude,
+    'longitude': longitude,
+    'address': address,
+    'city': city,
+    'bank_name': bankName,
+    'bank_account_number': bankAccountNumber,
+    'bank_account_name': bankAccountName,
+    'created_at': createdAt.toIso8601String(),
+    'updated_at': DateTime.now().toIso8601String(),
+  };
 
   ArtisanModel copyWith({
     String? userId,

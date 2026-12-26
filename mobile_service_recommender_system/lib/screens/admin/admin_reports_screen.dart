@@ -29,8 +29,7 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
   }
 
   String _toCsv(List<String> headers, List<List<dynamic>> rows) {
-    final buffer = StringBuffer()
-      ..writeln(headers.map(_csvCell).join(','));
+    final buffer = StringBuffer()..writeln(headers.map(_csvCell).join(','));
     for (final row in rows) {
       buffer.writeln(row.map(_csvCell).join(','));
     }
@@ -56,20 +55,37 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
           final res = await client
               .from('bookings')
               .select(
-                  'id,client_name,artisan_name,trade,status,price,final_cost,date_time,created_at')
+                'id,client_name,artisan_name,trade,status,price,final_cost,date_time,created_at',
+              )
               .gte('created_at', since)
               .order('created_at', ascending: false);
-          csv = _toCsv([
-            'Booking id', 'Client', 'Artisan', 'Trade', 'Status',
-            'Quoted', 'Final cost', 'Scheduled', 'Created',
-          ], [
-            for (final r in (res as List))
-              [
-                r['id'], r['client_name'], r['artisan_name'], r['trade'],
-                r['status'], r['price'], r['final_cost'], r['date_time'],
-                r['created_at'],
-              ],
-          ]);
+          csv = _toCsv(
+            [
+              'Booking id',
+              'Client',
+              'Artisan',
+              'Trade',
+              'Status',
+              'Quoted',
+              'Final cost',
+              'Scheduled',
+              'Created',
+            ],
+            [
+              for (final r in (res as List))
+                [
+                  r['id'],
+                  r['client_name'],
+                  r['artisan_name'],
+                  r['trade'],
+                  r['status'],
+                  r['price'],
+                  r['final_cost'],
+                  r['date_time'],
+                  r['created_at'],
+                ],
+            ],
+          );
           filename = 'bookings_last_30_days';
           break;
 
@@ -78,15 +94,20 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
               .from('users')
               .select('id,full_name,email,phone,role,created_at')
               .order('created_at', ascending: false);
-          csv = _toCsv([
-            'User id', 'Name', 'Email', 'Phone', 'Role', 'Joined',
-          ], [
-            for (final r in (res as List))
-              [
-                r['id'], r['full_name'], r['email'], r['phone'], r['role'],
-                r['created_at'],
-              ],
-          ]);
+          csv = _toCsv(
+            ['User id', 'Name', 'Email', 'Phone', 'Role', 'Joined'],
+            [
+              for (final r in (res as List))
+                [
+                  r['id'],
+                  r['full_name'],
+                  r['email'],
+                  r['phone'],
+                  r['role'],
+                  r['created_at'],
+                ],
+            ],
+          );
           filename = 'user_growth';
           break;
 
@@ -94,19 +115,36 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
           final res = await client
               .from('artisans')
               .select(
-                  'id,business_name,trade,status,rating_avg,rating_count,total_bookings,completed_bookings,total_earnings')
+                'id,business_name,trade,status,rating_avg,rating_count,total_bookings,completed_bookings,total_earnings',
+              )
               .order('rating_avg', ascending: false);
-          csv = _toCsv([
-            'Artisan id', 'Business', 'Trade', 'Status', 'Rating',
-            'Reviews', 'Bookings', 'Completed', 'Earnings',
-          ], [
-            for (final r in (res as List))
-              [
-                r['id'], r['business_name'], r['trade'], r['status'],
-                r['rating_avg'], r['rating_count'], r['total_bookings'],
-                r['completed_bookings'], r['total_earnings'],
-              ],
-          ]);
+          csv = _toCsv(
+            [
+              'Artisan id',
+              'Business',
+              'Trade',
+              'Status',
+              'Rating',
+              'Reviews',
+              'Bookings',
+              'Completed',
+              'Earnings',
+            ],
+            [
+              for (final r in (res as List))
+                [
+                  r['id'],
+                  r['business_name'],
+                  r['trade'],
+                  r['status'],
+                  r['rating_avg'],
+                  r['rating_count'],
+                  r['total_bookings'],
+                  r['completed_bookings'],
+                  r['total_earnings'],
+                ],
+            ],
+          );
           filename = 'artisan_performance';
           break;
       }
@@ -135,8 +173,9 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
           ),
           actions: [
             TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text('Close')),
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Close'),
+            ),
           ],
         ),
       );
@@ -144,9 +183,14 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(
-              content: Text('Export failed: '
-                  '${AppError.message(e)}')));
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                'Export failed: '
+                '${AppError.message(e)}',
+              ),
+            ),
+          );
       }
     } finally {
       if (mounted) setState(() => _busy = null);
@@ -216,7 +260,8 @@ class _ReportTile extends StatelessWidget {
             ? const SizedBox(
                 width: 18,
                 height: 18,
-                child: CircularProgressIndicator(strokeWidth: 2))
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
             : const Icon(Icons.chevron_right),
         onTap: busy ? null : onTap,
       ),

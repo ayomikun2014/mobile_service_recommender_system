@@ -25,8 +25,9 @@ class AppDrawer extends ConsumerWidget {
         content: const Text('Are you sure you want to log out?'),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Navigator.pop(ctx, true),
@@ -160,8 +161,9 @@ class AppDrawer extends ConsumerWidget {
             leading: const Icon(Icons.logout_rounded, color: AppColors.error),
             title: Text(
               'Log out',
-              style: AppTextStyles.bodyMedium(color: AppColors.error)
-                  .copyWith(fontWeight: FontWeight.w600),
+              style: AppTextStyles.bodyMedium(
+                color: AppColors.error,
+              ).copyWith(fontWeight: FontWeight.w600),
             ),
             onTap: () {
               Navigator.pop(context);

@@ -9,7 +9,9 @@ import 'package:flutter/foundation.dart';
 
 class ChatService {
   ChatService({SupabaseClient? client})
-      : _client = client ?? (SupabaseService.isDemoMode ? null : Supabase.instance.client);
+    : _client =
+          client ??
+          (SupabaseService.isDemoMode ? null : Supabase.instance.client);
 
   final SupabaseClient? _client;
   final Uuid _uuid = const Uuid();
@@ -37,8 +39,11 @@ class ChatService {
       );
     }
 
-    final res =
-        await client.from('conversations').select().eq('id', chatId).maybeSingle();
+    final res = await client
+        .from('conversations')
+        .select()
+        .eq('id', chatId)
+        .maybeSingle();
     if (res != null) {
       return ChatThread.fromMap(res, id: res['id']);
     }
@@ -153,7 +158,9 @@ class ChatService {
     final recipientId = _recipientFrom(chatId, message.senderId);
     await client
         .from('messages')
-        .insert(message.toMap(recipientId: recipientId.isEmpty ? null : recipientId));
+        .insert(
+          message.toMap(recipientId: recipientId.isEmpty ? null : recipientId),
+        );
 
     // Bump the recipient's unread tally so their badge lights up — the
     // companion app does the same, and both read the same columns.
@@ -162,13 +169,16 @@ class ChatService {
         ? 0
         : await _currentUnread(client, chatId, unreadColumn) + 1;
 
-    await client.from('conversations').update({
-      'last_message': preview,
-      'last_message_sender_id': message.senderId,
-      'last_message_time': message.createdAt.toIso8601String(),
-      if (unreadColumn != null) unreadColumn: unread,
-      'updated_at': message.createdAt.toIso8601String(),
-    }).eq('id', chatId);
+    await client
+        .from('conversations')
+        .update({
+          'last_message': preview,
+          'last_message_sender_id': message.senderId,
+          'last_message_time': message.createdAt.toIso8601String(),
+          if (unreadColumn != null) unreadColumn: unread,
+          'updated_at': message.createdAt.toIso8601String(),
+        })
+        .eq('id', chatId);
 
     // Drop a notification row for the recipient. The push trigger on that
     // table turns it into a device notification.
@@ -238,7 +248,8 @@ class ChatService {
     if (unreadColumn != null) {
       await client
           .from('conversations')
-          .update({unreadColumn: 0}).eq('id', chatId);
+          .update({unreadColumn: 0})
+          .eq('id', chatId);
     }
   }
 
@@ -266,7 +277,9 @@ class ChatService {
         .stream(primaryKey: ['id'])
         .eq('conversation_id', chatId)
         .map((list) {
-          final msgs = list.map((d) => MessageModel.fromMap(d, id: d['id'])).toList();
+          final msgs = list
+              .map((d) => MessageModel.fromMap(d, id: d['id']))
+              .toList();
           msgs.sort((a, b) => a.createdAt.compareTo(b.createdAt));
           return msgs;
         });
@@ -281,20 +294,17 @@ class ChatService {
       return Stream.value(threads);
     }
 
-    return client
-        .from('conversations')
-        .stream(primaryKey: ['id'])
-        .map((list) {
-          final threads = list
-              .map((d) => ChatThread.fromMap(d, id: d['id']))
-              .where((t) => t.participantIds.contains(userId))
-              .toList();
-          threads.sort((a, b) {
-            final dtA = a.lastMessageAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-            final dtB = b.lastMessageAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-            return dtB.compareTo(dtA);
-          });
-          return threads;
-        });
+    return client.from('conversations').stream(primaryKey: ['id']).map((list) {
+      final threads = list
+          .map((d) => ChatThread.fromMap(d, id: d['id']))
+          .where((t) => t.participantIds.contains(userId))
+          .toList();
+      threads.sort((a, b) {
+        final dtA = a.lastMessageAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+        final dtB = b.lastMessageAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+        return dtB.compareTo(dtA);
+      });
+      return threads;
+    });
   }
 }

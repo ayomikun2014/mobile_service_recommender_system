@@ -44,16 +44,24 @@ class ClientShell extends ConsumerWidget {
           ),
           NavigationDestination(
             icon: TabIcon(
-                icon: Icons.event_note_outlined, count: actionableBookings),
-            selectedIcon:
-                TabIcon(icon: Icons.event_note, count: actionableBookings),
+              icon: Icons.event_note_outlined,
+              count: actionableBookings,
+            ),
+            selectedIcon: TabIcon(
+              icon: Icons.event_note,
+              count: actionableBookings,
+            ),
             label: 'Bookings',
           ),
           NavigationDestination(
             icon: TabIcon(
-                icon: Icons.chat_bubble_outline, count: unreadMessages),
-            selectedIcon:
-                TabIcon(icon: Icons.chat_bubble, count: unreadMessages),
+              icon: Icons.chat_bubble_outline,
+              count: unreadMessages,
+            ),
+            selectedIcon: TabIcon(
+              icon: Icons.chat_bubble,
+              count: unreadMessages,
+            ),
             label: 'Chat',
           ),
           const NavigationDestination(

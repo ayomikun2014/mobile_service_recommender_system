@@ -54,8 +54,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                 ),
               ],
               selected: {_audience},
-              onSelectionChanged: (s) =>
-                  setState(() => _audience = s.first),
+              onSelectionChanged: (s) => setState(() => _audience = s.first),
             ),
           ),
           Expanded(
@@ -84,18 +83,19 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
     };
 
     // Administrators run this screen; they are not accounts to police from it.
-    final visible = users
-        .where((u) => u.role != AppConstants.roleAdmin)
-        .where(
-          (u) => _audience == _Audience.artisans
-              ? u.role == AppConstants.roleArtisan
-              : u.role != AppConstants.roleArtisan,
-        )
-        .toList()
-      ..sort(
-        (a, b) =>
-            a.fullName.toLowerCase().compareTo(b.fullName.toLowerCase()),
-      );
+    final visible =
+        users
+            .where((u) => u.role != AppConstants.roleAdmin)
+            .where(
+              (u) => _audience == _Audience.artisans
+                  ? u.role == AppConstants.roleArtisan
+                  : u.role != AppConstants.roleArtisan,
+            )
+            .toList()
+          ..sort(
+            (a, b) =>
+                a.fullName.toLowerCase().compareTo(b.fullName.toLowerCase()),
+          );
 
     if (visible.isEmpty) {
       return EmptyState(
@@ -118,10 +118,8 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
         padding: const EdgeInsets.only(bottom: 8),
         itemCount: visible.length,
         separatorBuilder: (_, __) => const Divider(height: 1),
-        itemBuilder: (_, i) => _UserRow(
-          user: visible[i],
-          status: statusById[visible[i].uid],
-        ),
+        itemBuilder: (_, i) =>
+            _UserRow(user: visible[i], status: statusById[visible[i].uid]),
       ),
     );
   }
@@ -214,10 +212,8 @@ class _UserRowState extends ConsumerState<_UserRow> {
                 ),
               if (status != AppConstants.artisanStatusApproved)
                 TextButton(
-                  onPressed: () => _run(
-                    () => artisans.approve(user.uid),
-                    '$name approved.',
-                  ),
+                  onPressed: () =>
+                      _run(() => artisans.approve(user.uid), '$name approved.'),
                   child: const Text('Approve'),
                 ),
             ],

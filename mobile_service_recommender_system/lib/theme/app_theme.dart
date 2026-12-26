@@ -111,7 +111,9 @@ class AppTheme {
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: AppColors.darkOutline.withValues(alpha: 0.35)),
+          side: BorderSide(
+            color: AppColors.darkOutline.withValues(alpha: 0.35),
+          ),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(

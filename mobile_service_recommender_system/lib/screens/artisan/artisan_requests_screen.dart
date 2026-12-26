@@ -68,24 +68,27 @@ class _RequestCardState extends ConsumerState<_RequestCard> {
         booking.status == AppConstants.bookingStatusRescheduled;
     final needsPrice = !isReschedule || booking.price <= 0;
 
-    final double? quoted =
-        needsPrice ? await _askAmount(initial: booking.price) : null;
+    final double? quoted = needsPrice
+        ? await _askAmount(initial: booking.price)
+        : null;
     if (needsPrice && (quoted == null || !mounted)) return;
 
-    await _run(() async {
-      final repo = ref.read(bookingRepositoryProvider);
-      if (quoted != null) await repo.setPrice(booking.id, quoted);
-      await repo.accept(booking.id);
-    },
-        quoted != null
-            ? 'Booking accepted at ${Formatters.currency(quoted)}.'
-            : 'Reschedule accepted.');
+    await _run(
+      () async {
+        final repo = ref.read(bookingRepositoryProvider);
+        if (quoted != null) await repo.setPrice(booking.id, quoted);
+        await repo.accept(booking.id);
+      },
+      quoted != null
+          ? 'Booking accepted at ${Formatters.currency(quoted)}.'
+          : 'Reschedule accepted.',
+    );
   }
 
   Future<void> _reject() => _run(
-        () => ref.read(bookingRepositoryProvider).reject(widget.booking.id),
-        'Booking rejected.',
-      );
+    () => ref.read(bookingRepositoryProvider).reject(widget.booking.id),
+    'Booking rejected.',
+  );
 
   Future<void> _run(Future<void> Function() action, String done) async {
     if (_busy) return;
@@ -135,8 +138,9 @@ class _RequestCardState extends ConsumerState<_RequestCard> {
               TextField(
                 controller: controller,
                 autofocus: true,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: InputDecoration(
                   labelText: 'Amount',
                   prefixText: '₦ ',
@@ -200,11 +204,15 @@ class _RequestCardState extends ConsumerState<_RequestCard> {
                 ],
               ),
               const SizedBox(height: 8),
-              _line(Icons.person_outline,
-                  b.clientName.isEmpty ? 'Client' : b.clientName),
+              _line(
+                Icons.person_outline,
+                b.clientName.isEmpty ? 'Client' : b.clientName,
+              ),
               _line(Icons.schedule, Formatters.dateTime(b.scheduledDate)),
-              _line(Icons.place_outlined,
-                  b.address.isEmpty ? 'Address on file' : b.address),
+              _line(
+                Icons.place_outlined,
+                b.address.isEmpty ? 'Address on file' : b.address,
+              ),
               if (b.description.isNotEmpty)
                 _line(Icons.notes_outlined, b.description),
               const SizedBox(height: 8),
@@ -236,10 +244,7 @@ class _RequestCardState extends ConsumerState<_RequestCard> {
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: AppButton(
-                        label: 'Accept',
-                        onPressed: _accept,
-                      ),
+                      child: AppButton(label: 'Accept', onPressed: _accept),
                     ),
                   ],
                 ),

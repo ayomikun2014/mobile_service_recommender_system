@@ -36,7 +36,8 @@ class _ReviewFormScreenState extends ConsumerState<ReviewFormScreen> {
     final messenger = ScaffoldMessenger.of(context);
     if (me == null) {
       messenger.showSnackBar(
-          const SnackBar(content: Text('Please sign in to leave a review.')));
+        const SnackBar(content: Text('Please sign in to leave a review.')),
+      );
       return;
     }
 
@@ -44,7 +45,9 @@ class _ReviewFormScreenState extends ConsumerState<ReviewFormScreen> {
     try {
       // Saves to the shared `reviews` table and recomputes the artisan's
       // rating, so the score updates in both apps.
-      await ref.read(reviewRepositoryProvider).createReview(
+      await ref
+          .read(reviewRepositoryProvider)
+          .createReview(
             ReviewModel(
               id: '',
               bookingId: '',
@@ -60,12 +63,15 @@ class _ReviewFormScreenState extends ConsumerState<ReviewFormScreen> {
       if (!mounted) return;
       context.pop();
       messenger.showSnackBar(
-          const SnackBar(content: Text('Thank you for your review')));
+        const SnackBar(content: Text('Thank you for your review')),
+      );
     } catch (e) {
       if (mounted) {
-        messenger.showSnackBar(SnackBar(
-            content: Text(
-                'Could not save review: ${AppError.message(e)}')));
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text('Could not save review: ${AppError.message(e)}'),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _loading = false);

@@ -31,10 +31,14 @@ class ChatThread {
             if (artisanId.isNotEmpty) artisanId,
           ]
         : List<String>.from(
-            (map['participantIds'] ?? map['participant_ids']) as List? ?? const []);
+            (map['participantIds'] ?? map['participant_ids']) as List? ??
+                const [],
+          );
 
     final unreadRaw =
-        (map['unreadCounts'] ?? map['unread_counts']) as Map<String, dynamic>? ?? {};
+        (map['unreadCounts'] ?? map['unread_counts'])
+            as Map<String, dynamic>? ??
+        {};
     final unread = unreadRaw.isNotEmpty
         ? unreadRaw.map((k, v) => MapEntry(k, (v as num).toInt()))
         : <String, int>{
@@ -49,7 +53,10 @@ class ChatThread {
       participantIds: participants,
       lastMessage: (map['lastMessage'] ?? map['last_message']) as String?,
       lastMessageAt: _dateFrom(
-          map['last_message_time'] ?? map['lastMessageAt'] ?? map['last_message_at']),
+        map['last_message_time'] ??
+            map['lastMessageAt'] ??
+            map['last_message_at'],
+      ),
       unreadCounts: unread,
     );
   }
@@ -63,8 +70,7 @@ class ChatThread {
       'client_id': clientId,
       'artisan_id': artisanId,
       'last_message': lastMessage ?? '',
-      'last_message_time':
-          (lastMessageAt ?? DateTime.now()).toIso8601String(),
+      'last_message_time': (lastMessageAt ?? DateTime.now()).toIso8601String(),
       if (clientId.isNotEmpty)
         'unread_count_client': unreadCounts[clientId] ?? 0,
       if (artisanId.isNotEmpty)

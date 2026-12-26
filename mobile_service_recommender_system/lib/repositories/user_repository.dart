@@ -6,7 +6,9 @@ import '../services/supabase_service.dart';
 
 class UserRepository {
   UserRepository({SupabaseClient? client})
-      : _client = client ?? (SupabaseService.isDemoMode ? null : Supabase.instance.client);
+    : _client =
+          client ??
+          (SupabaseService.isDemoMode ? null : Supabase.instance.client);
 
   final SupabaseClient? _client;
   final Map<String, UserModel> _demoUsers = {};
@@ -81,7 +83,11 @@ class UserRepository {
     await client.from('users').update({'fcm_token': null}).eq('id', userId);
 
     try {
-      await client.from('user_devices').delete().eq('user_id', userId).eq('app', 'artisanlink');
+      await client
+          .from('user_devices')
+          .delete()
+          .eq('user_id', userId)
+          .eq('app', 'artisanlink');
     } catch (e) {
       debugPrint('Could not release device registration: $e');
     }
@@ -92,14 +98,12 @@ class UserRepository {
     if (SupabaseService.isDemoMode || client == null) {
       return Stream.value(_demoUsers[uid]);
     }
-    return client
-        .from('users')
-        .stream(primaryKey: ['id'])
-        .eq('id', uid)
-        .map((list) {
-          if (list.isEmpty) return null;
-          return UserModel.fromMap(list.first, id: list.first['id']);
-        });
+    return client.from('users').stream(primaryKey: ['id']).eq('id', uid).map((
+      list,
+    ) {
+      if (list.isEmpty) return null;
+      return UserModel.fromMap(list.first, id: list.first['id']);
+    });
   }
 
   Future<List<UserModel>> listByRole(String role) async {
@@ -108,8 +112,6 @@ class UserRepository {
       return _demoUsers.values.where((u) => u.role == role).toList();
     }
     final res = await client.from('users').select().eq('role', role);
-    return (res as List)
-        .map((d) => UserModel.fromMap(d, id: d['id']))
-        .toList();
+    return (res as List).map((d) => UserModel.fromMap(d, id: d['id'])).toList();
   }
 }

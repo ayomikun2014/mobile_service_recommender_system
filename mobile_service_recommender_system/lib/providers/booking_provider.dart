@@ -6,31 +6,28 @@ import 'auth_provider.dart';
 import 'core_providers.dart';
 
 final bookingsForUserProvider =
-    StreamProvider.family<List<BookingModel>, ({String userId, String role})>(
-  (ref, params) {
-    return ref.watch(bookingRepositoryProvider).streamByRole(
-          userId: params.userId,
-          role: params.role,
-        );
-  },
-);
+    StreamProvider.family<List<BookingModel>, ({String userId, String role})>((
+      ref,
+      params,
+    ) {
+      return ref
+          .watch(bookingRepositoryProvider)
+          .streamByRole(userId: params.userId, role: params.role);
+    });
 
-final clientBookingsProvider = StreamProvider.family<List<BookingModel>, String>(
-  (ref, clientId) {
-    return ref.watch(bookingRepositoryProvider).streamByRole(
-          userId: clientId,
-          role: AppConstants.roleClient,
-        );
-  },
-);
+final clientBookingsProvider =
+    StreamProvider.family<List<BookingModel>, String>((ref, clientId) {
+      return ref
+          .watch(bookingRepositoryProvider)
+          .streamByRole(userId: clientId, role: AppConstants.roleClient);
+    });
 
 final artisanBookingsProvider =
     StreamProvider.family<List<BookingModel>, String>((ref, artisanUserId) {
-  return ref.watch(bookingRepositoryProvider).streamByRole(
-        userId: artisanUserId,
-        role: AppConstants.roleArtisan,
-      );
-});
+      return ref
+          .watch(bookingRepositoryProvider)
+          .streamByRole(userId: artisanUserId, role: AppConstants.roleArtisan);
+    });
 
 /// Bookings for the signed-in user, whichever role they hold.
 final myBookingsProvider = Provider<List<BookingModel>>((ref) {

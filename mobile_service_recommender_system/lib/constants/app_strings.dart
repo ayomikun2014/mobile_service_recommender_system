@@ -138,7 +138,8 @@ class AppStrings {
   static const String fieldRequired = 'This field is required';
   static const String invalidEmail = 'Enter a valid email address';
   static const String invalidPhone = 'Enter a valid phone number';
-  static const String passwordTooShort = 'Password must be at least 8 characters';
+  static const String passwordTooShort =
+      'Password must be at least 8 characters';
   static const String passwordsDoNotMatch = 'Passwords do not match';
   static const String invalidName = 'Enter a valid name';
   static const String invalidPrice = 'Enter a valid price';

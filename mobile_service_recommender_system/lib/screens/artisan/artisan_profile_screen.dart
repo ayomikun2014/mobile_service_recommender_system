@@ -58,9 +58,13 @@ class _ArtisanProfileScreenState extends ConsumerState<ArtisanProfileScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _available = previous);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
           content: Text(
-              'Could not update availability: ${AppError.message(e)}')));
+            'Could not update availability: ${AppError.message(e)}',
+          ),
+        ),
+      );
     }
   }
 
@@ -75,8 +79,9 @@ class _ArtisanProfileScreenState extends ConsumerState<ArtisanProfileScreen> {
     final trade = (artisan?.categories.isNotEmpty ?? false)
         ? artisan!.categories.first
         : 'Service provider';
-    final verified =
-        artisan?.isVerified == true ? 'Verified' : 'Pending verification';
+    final verified = artisan?.isVerified == true
+        ? 'Verified'
+        : 'Pending verification';
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
@@ -99,9 +104,10 @@ class _ArtisanProfileScreenState extends ConsumerState<ArtisanProfileScreen> {
                     const Padding(
                       padding: EdgeInsets.only(top: 8),
                       child: SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2)),
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
                     )
                   else
                     Text(

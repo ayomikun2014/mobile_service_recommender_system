@@ -138,8 +138,7 @@ class ArtisanHomeScreen extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: BookingCard(
                   booking: b,
-                  onTap: () =>
-                      context.push(AppRoutes.bookingDetailPath(b.id)),
+                  onTap: () => context.push(AppRoutes.bookingDetailPath(b.id)),
                 ),
               ),
             ),

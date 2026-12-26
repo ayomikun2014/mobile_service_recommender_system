@@ -63,10 +63,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           children: [
             Align(
               alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: _finish,
-                child: const Text('Skip'),
-              ),
+              child: TextButton(onPressed: _finish, child: const Text('Skip')),
             ),
             Expanded(
               child: PageView.builder(

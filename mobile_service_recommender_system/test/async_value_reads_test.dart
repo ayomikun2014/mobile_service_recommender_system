@@ -63,7 +63,8 @@ void main() {
     expect(
       offenders,
       isEmpty,
-      reason: 'Use .valueOrNull — .value rethrows when the provider errored:\n'
+      reason:
+          'Use .valueOrNull — .value rethrows when the provider errored:\n'
           '${offenders.join('\n')}',
     );
   });

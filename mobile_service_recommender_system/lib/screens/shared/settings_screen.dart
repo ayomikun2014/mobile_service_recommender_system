@@ -16,10 +16,7 @@ class SettingsScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
         children: [
-          const ListTile(
-            title: Text('Appearance'),
-            subtitle: Text('Theme'),
-          ),
+          const ListTile(title: Text('Appearance'), subtitle: Text('Theme')),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SegmentedButton<ThemeMode>(
@@ -46,7 +43,10 @@ class SettingsScreen extends ConsumerWidget {
             },
           ),
           ListTile(
-            leading: Icon(Icons.delete_forever, color: Theme.of(context).colorScheme.error),
+            leading: Icon(
+              Icons.delete_forever,
+              color: Theme.of(context).colorScheme.error,
+            ),
             title: Text(
               'Delete account',
               style: TextStyle(color: Theme.of(context).colorScheme.error),

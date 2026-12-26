@@ -8,8 +8,8 @@ import 'core_providers.dart';
 
 final notificationsProvider =
     StreamProvider.family<List<NotificationModel>, String>((ref, userId) {
-  return ref.watch(notificationRepositoryProvider).watchForUser(userId);
-});
+      return ref.watch(notificationRepositoryProvider).watchForUser(userId);
+    });
 
 final notificationServiceInitProvider = FutureProvider<void>((ref) async {
   await ref.watch(notificationServiceProvider).initialize();

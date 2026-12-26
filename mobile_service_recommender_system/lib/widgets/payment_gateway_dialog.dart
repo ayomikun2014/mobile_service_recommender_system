@@ -39,11 +39,8 @@ class PaymentGatewayDialog extends StatefulWidget {
     return showDialog<PaymentResult>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => PaymentGatewayDialog(
-        amount: amount,
-        email: email,
-        artisan: artisan,
-      ),
+      builder: (_) =>
+          PaymentGatewayDialog(amount: amount, email: email, artisan: artisan),
     );
   }
 
@@ -106,8 +103,7 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
     setState(() => _processing = true);
     await Future<void>.delayed(const Duration(milliseconds: 900));
     if (!mounted) return;
-    Navigator.pop(
-        context, PaymentResult(method: 'online', channel: _channel));
+    Navigator.pop(context, PaymentResult(method: 'online', channel: _channel));
   }
 
   @override
@@ -137,7 +133,9 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
                   : Column(
                       children: [
                         SizedBox(
-                            height: 76, child: _channelList(horizontal: true)),
+                          height: 76,
+                          child: _channelList(horizontal: true),
+                        ),
                         const Divider(height: 1),
                         Expanded(child: _channelForm()),
                       ],
@@ -162,18 +160,23 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
               color: AppColors.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.lock_rounded,
-                size: 18, color: AppColors.primary),
+            child: const Icon(
+              Icons.lock_rounded,
+              size: 18,
+              color: AppColors.primary,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.email,
-                    style: AppTextStyles.caption(),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis),
+                Text(
+                  widget.email,
+                  style: AppTextStyles.caption(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 Text('Pay $_amountLabel', style: AppTextStyles.titleMedium()),
               ],
             ),
@@ -196,14 +199,15 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
     ];
 
     final tiles = channels
-        .map((c) => _ChannelTile(
-              label: c.$2,
-              icon: c.$3,
-              selected: _channel == c.$1,
-              horizontal: horizontal,
-              onTap:
-                  _processing ? null : () => setState(() => _channel = c.$1),
-            ))
+        .map(
+          (c) => _ChannelTile(
+            label: c.$2,
+            icon: c.$3,
+            selected: _channel == c.$1,
+            horizontal: horizontal,
+            onTap: _processing ? null : () => setState(() => _channel = c.$1),
+          ),
+        )
         .toList();
 
     return horizontal
@@ -287,7 +291,9 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
           ],
         ),
         const SizedBox(height: 12),
-        _notice('Your card details are encrypted and never stored on the device.'),
+        _notice(
+          'Your card details are encrypted and never stored on the device.',
+        ),
       ],
     );
   }
@@ -301,8 +307,10 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
       children: [
         Text('Bank transfer', style: AppTextStyles.titleSmall()),
         const SizedBox(height: 4),
-        Text('Send exactly $_amountLabel to the account below.',
-            style: AppTextStyles.caption()),
+        Text(
+          'Send exactly $_amountLabel to the account below.',
+          style: AppTextStyles.caption(),
+        ),
         const SizedBox(height: 14),
         if (!hasBank)
           _notice(
@@ -312,13 +320,17 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
           )
         else ...[
           _detailRow('Bank', artisan!.bankName),
-          _detailRow('Account number', artisan.bankAccountNumber,
-              copyable: true),
           _detailRow(
-              'Account name',
-              artisan.bankAccountName.isNotEmpty
-                  ? artisan.bankAccountName
-                  : artisan.businessName),
+            'Account number',
+            artisan.bankAccountNumber,
+            copyable: true,
+          ),
+          _detailRow(
+            'Account name',
+            artisan.bankAccountName.isNotEmpty
+                ? artisan.bankAccountName
+                : artisan.businessName,
+          ),
           _detailRow('Amount', _amountLabel),
           _detailRow('Reference code', _transferCode, copyable: true),
           const SizedBox(height: 12),
@@ -337,8 +349,10 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
       children: [
         Text('OTP / USSD', style: AppTextStyles.titleSmall()),
         const SizedBox(height: 4),
-        Text('Dial *000*$_transferCode# then enter the code you receive.',
-            style: AppTextStyles.caption()),
+        Text(
+          'Dial *000*$_transferCode# then enter the code you receive.',
+          style: AppTextStyles.caption(),
+        ),
         const SizedBox(height: 14),
         TextField(
           controller: _otpCode,
@@ -366,7 +380,10 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
-          SizedBox(width: 120, child: Text(label, style: AppTextStyles.caption())),
+          SizedBox(
+            width: 120,
+            child: Text(label, style: AppTextStyles.caption()),
+          ),
           Expanded(child: Text(value, style: AppTextStyles.titleSmall())),
           if (copyable)
             IconButton(
@@ -375,9 +392,9 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
               icon: const Icon(Icons.copy_rounded, size: 16),
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: value));
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('$label copied')),
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text('$label copied')));
               },
             ),
         ],
@@ -397,8 +414,11 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(isWarning ? Icons.warning_amber_rounded : Icons.info_outline,
-              size: 16, color: color),
+          Icon(
+            isWarning ? Icons.warning_amber_rounded : Icons.info_outline,
+            size: 16,
+            color: color,
+          ),
           const SizedBox(width: 8),
           Expanded(child: Text(text, style: AppTextStyles.caption())),
         ],
@@ -412,7 +432,8 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
       child: Row(
         children: [
           Expanded(
-              child: Text('Ref: $_reference', style: AppTextStyles.caption())),
+            child: Text('Ref: $_reference', style: AppTextStyles.caption()),
+          ),
           FilledButton.icon(
             onPressed: (_canPay && !_processing) ? _pay : null,
             icon: _processing
@@ -420,7 +441,9 @@ class _PaymentGatewayDialogState extends State<PaymentGatewayDialog> {
                     width: 16,
                     height: 16,
                     child: CircularProgressIndicator(
-                        strokeWidth: 2, color: Colors.white),
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
                   )
                 : const Icon(Icons.lock_rounded, size: 16),
             label: Text(_processing ? 'Processing…' : 'Pay $_amountLabel'),
@@ -464,7 +487,8 @@ class _ChannelTile extends StatelessWidget {
               ? Border.all(
                   color: selected
                       ? AppColors.primary
-                      : Theme.of(context).dividerColor)
+                      : Theme.of(context).dividerColor,
+                )
               : Border(
                   left: BorderSide(
                     width: 3,
@@ -475,10 +499,11 @@ class _ChannelTile extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon,
-                size: 18,
-                color:
-                    selected ? AppColors.primary : Theme.of(context).hintColor),
+            Icon(
+              icon,
+              size: 18,
+              color: selected ? AppColors.primary : Theme.of(context).hintColor,
+            ),
             const SizedBox(width: 10),
             Text(
               label,

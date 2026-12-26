@@ -5,13 +5,17 @@ import '../models/message_model.dart';
 import 'auth_provider.dart';
 import 'core_providers.dart';
 
-final chatMessagesProvider =
-    StreamProvider.family<List<MessageModel>, String>((ref, chatId) {
+final chatMessagesProvider = StreamProvider.family<List<MessageModel>, String>((
+  ref,
+  chatId,
+) {
   return ref.watch(chatRepositoryProvider).streamMessages(chatId);
 });
 
-final chatThreadsProvider =
-    StreamProvider.family<List<ChatThread>, String>((ref, userId) {
+final chatThreadsProvider = StreamProvider.family<List<ChatThread>, String>((
+  ref,
+  userId,
+) {
   return ref.watch(chatRepositoryProvider).streamThreadsForUser(userId);
 });
 

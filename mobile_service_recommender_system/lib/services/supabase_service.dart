@@ -19,31 +19,29 @@ class SupabaseService {
   static SupabaseClient get client => Supabase.instance.client;
 
   /// Initialize Supabase Flutter SDK and Firebase Core (for FCM push notifications).
-  static Future<bool> initialize({
-    String? url,
-    String? anonKey,
-  }) async {
+  static Future<bool> initialize({String? url, String? anonKey}) async {
     if (_initialized) return _demoMode;
 
     final targetUrl = url ?? SupabaseConfig.supabaseUrl;
     final targetAnonKey = anonKey ?? SupabaseConfig.supabaseAnonKey;
 
     if (!SupabaseConfig.isConfigured && url == null) {
-      debugPrint('Supabase credentials not configured — starting in Demo Mode.');
+      debugPrint(
+        'Supabase credentials not configured — starting in Demo Mode.',
+      );
       _demoMode = true;
       _initialized = true;
       return true;
     }
 
     try {
-      await Supabase.initialize(
-        url: targetUrl,
-        anonKey: targetAnonKey,
-      );
+      await Supabase.initialize(url: targetUrl, anonKey: targetAnonKey);
       _demoMode = false;
       debugPrint('Supabase initialized successfully!');
     } catch (e, st) {
-      debugPrint('Supabase initialization failed — enabling demo mode: $e\n$st');
+      debugPrint(
+        'Supabase initialization failed — enabling demo mode: $e\n$st',
+      );
       _demoMode = true;
     }
 
@@ -71,6 +69,8 @@ class FirebaseService {
   FirebaseService._();
   static bool get isDemoMode => SupabaseService.isDemoMode;
   static bool get isInitialized => SupabaseService.isInitialized;
-  static Future<bool> initialize({dynamic options}) => SupabaseService.initialize();
-  static void forceDemoModeForTesting() => SupabaseService.forceDemoModeForTesting();
+  static Future<bool> initialize({dynamic options}) =>
+      SupabaseService.initialize();
+  static void forceDemoModeForTesting() =>
+      SupabaseService.forceDemoModeForTesting();
 }

@@ -9,26 +9,51 @@ import 'package:mobile_service_recommender_system/routes/auth_gate.dart';
 void main() {
   const guest = AuthGate();
   const client = AuthGate(
-      isAuthenticated: true, userRole: AppConstants.roleClient);
+    isAuthenticated: true,
+    userRole: AppConstants.roleClient,
+  );
   const artisan = AuthGate(
-      isAuthenticated: true, userRole: AppConstants.roleArtisan);
-  const admin =
-      AuthGate(isAuthenticated: true, userRole: AppConstants.roleAdmin);
+    isAuthenticated: true,
+    userRole: AppConstants.roleArtisan,
+  );
+  const admin = AuthGate(
+    isAuthenticated: true,
+    userRole: AppConstants.roleAdmin,
+  );
 
   group('signed out', () {
     test('protected routes send you to login', () {
-      for (final route in ['/client', '/artisan', '/admin', '/settings',
-        '/booking/abc', '/chat', '/notifications', '/favorites']) {
-        expect(guest.redirectForLocation(route), '/login',
-            reason: '$route should require signing in');
+      for (final route in [
+        '/client',
+        '/artisan',
+        '/admin',
+        '/settings',
+        '/booking/abc',
+        '/chat',
+        '/notifications',
+        '/favorites',
+      ]) {
+        expect(
+          guest.redirectForLocation(route),
+          '/login',
+          reason: '$route should require signing in',
+        );
       }
     });
 
     test('auth routes and splash are reachable', () {
-      for (final route in ['/login', '/register', '/forgot-password', '/',
-        '/onboarding']) {
-        expect(guest.redirectForLocation(route), isNull,
-            reason: '$route should be open');
+      for (final route in [
+        '/login',
+        '/register',
+        '/forgot-password',
+        '/',
+        '/onboarding',
+      ]) {
+        expect(
+          guest.redirectForLocation(route),
+          isNull,
+          reason: '$route should be open',
+        );
       }
     });
   });
@@ -50,31 +75,55 @@ void main() {
 
   group('own area is reachable', () {
     test('client tabs', () {
-      for (final route in ['/client', '/client/search', '/client/bookings',
-        '/client/chat', '/client/profile']) {
+      for (final route in [
+        '/client',
+        '/client/search',
+        '/client/bookings',
+        '/client/chat',
+        '/client/profile',
+      ]) {
         expect(client.redirectForLocation(route), isNull, reason: route);
       }
     });
 
     test('artisan sections', () {
-      for (final route in ['/artisan', '/artisan/requests', '/artisan/jobs',
-        '/artisan/messages', '/artisan/profile', '/artisan/earnings',
-        '/artisan/portfolio', '/artisan/bank']) {
+      for (final route in [
+        '/artisan',
+        '/artisan/requests',
+        '/artisan/jobs',
+        '/artisan/messages',
+        '/artisan/profile',
+        '/artisan/earnings',
+        '/artisan/portfolio',
+        '/artisan/bank',
+      ]) {
         expect(artisan.redirectForLocation(route), isNull, reason: route);
       }
     });
 
     test('admin sections', () {
-      for (final route in ['/admin', '/admin/users', '/admin/categories',
-        '/admin/reports', '/admin/settings']) {
+      for (final route in [
+        '/admin',
+        '/admin/users',
+        '/admin/categories',
+        '/admin/reports',
+        '/admin/settings',
+      ]) {
         expect(admin.redirectForLocation(route), isNull, reason: route);
       }
     });
 
     test('shared routes are open to everyone signed in', () {
       for (final gate in [client, artisan, admin]) {
-        for (final route in ['/settings', '/notifications', '/booking/abc',
-          '/chat', '/chat/xyz', '/profile/edit', '/map']) {
+        for (final route in [
+          '/settings',
+          '/notifications',
+          '/booking/abc',
+          '/chat',
+          '/chat/xyz',
+          '/profile/edit',
+          '/map',
+        ]) {
           expect(gate.redirectForLocation(route), isNull, reason: route);
         }
       }
@@ -83,16 +132,24 @@ void main() {
 
   group('cross-role access is blocked', () {
     test('a client cannot open the artisan sections', () {
-      for (final route in ['/artisan/requests', '/artisan/jobs',
-        '/artisan/earnings', '/artisan/portfolio', '/artisan/bank',
-        '/artisan/messages', '/artisan/profile']) {
+      for (final route in [
+        '/artisan/requests',
+        '/artisan/jobs',
+        '/artisan/earnings',
+        '/artisan/portfolio',
+        '/artisan/bank',
+        '/artisan/messages',
+        '/artisan/profile',
+      ]) {
         expect(client.redirectForLocation(route), '/client', reason: route);
       }
     });
 
     test('but a client can still open a public artisan profile', () {
       expect(
-        client.redirectForLocation('/artisan/8f2c1d90-1111-2222-3333-444455556666'),
+        client.redirectForLocation(
+          '/artisan/8f2c1d90-1111-2222-3333-444455556666',
+        ),
         isNull,
       );
     });

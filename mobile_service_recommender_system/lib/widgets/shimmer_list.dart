@@ -57,7 +57,11 @@ class ShimmerArtisanRow extends StatelessWidget {
         separatorBuilder: (_, __) => const SizedBox(width: 12),
         itemBuilder: (_, __) => const SizedBox(
           width: 280,
-          child: ShimmerList(itemCount: 1, itemHeight: 180, padding: EdgeInsets.zero),
+          child: ShimmerList(
+            itemCount: 1,
+            itemHeight: 180,
+            padding: EdgeInsets.zero,
+          ),
         ),
       ),
     );

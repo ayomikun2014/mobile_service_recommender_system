@@ -48,7 +48,9 @@ class _AdminAnnouncementsScreenState
 
     setState(() => _loading = true);
     try {
-      await ref.read(adminRepositoryProvider).publishAnnouncement(
+      await ref
+          .read(adminRepositoryProvider)
+          .publishAnnouncement(
             title: _title.text.trim(),
             body: _body.text.trim(),
             adminId: me.uid,
@@ -59,8 +61,10 @@ class _AdminAnnouncementsScreenState
       _snack('Announcement published');
     } catch (e) {
       if (mounted) {
-        _snack('Could not publish: '
-            '${AppError.message(e)}');
+        _snack(
+          'Could not publish: '
+          '${AppError.message(e)}',
+        );
       }
     } finally {
       if (mounted) setState(() => _loading = false);

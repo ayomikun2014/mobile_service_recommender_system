@@ -46,7 +46,9 @@ class ImageThumbRow extends StatelessWidget {
                     : Container(
                         width: size,
                         height: size,
-                        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.surfaceContainerHighest,
                         child: const Center(
                           child: SizedBox(
                             width: 18,
@@ -106,8 +108,9 @@ class FullScreenImageViewer extends StatefulWidget {
 }
 
 class _FullScreenImageViewerState extends State<FullScreenImageViewer> {
-  late final PageController _controller =
-      PageController(initialPage: widget.initialIndex);
+  late final PageController _controller = PageController(
+    initialPage: widget.initialIndex,
+  );
   late int _index = widget.initialIndex;
 
   @override
@@ -125,8 +128,10 @@ class _FullScreenImageViewerState extends State<FullScreenImageViewer> {
         foregroundColor: Colors.white,
         elevation: 0,
         title: widget.urls.length > 1
-            ? Text('${_index + 1} of ${widget.urls.length}',
-                style: const TextStyle(fontSize: 15))
+            ? Text(
+                '${_index + 1} of ${widget.urls.length}',
+                style: const TextStyle(fontSize: 15),
+              )
             : null,
       ),
       body: PageView.builder(
@@ -211,8 +216,10 @@ class ImageGalleryDialog extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(title ?? 'Photos',
-                          style: AppTextStyles.titleMedium()),
+                      Text(
+                        title ?? 'Photos',
+                        style: AppTextStyles.titleMedium(),
+                      ),
                       if (subtitle != null && subtitle!.isNotEmpty)
                         Text(subtitle!, style: AppTextStyles.caption()),
                     ],

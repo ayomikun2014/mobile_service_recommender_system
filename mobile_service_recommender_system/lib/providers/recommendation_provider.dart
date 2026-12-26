@@ -10,8 +10,9 @@ import 'favorite_provider.dart';
 /// Ranks the real artisan catalogue for the signed-in client. This used to
 /// rank against a hardcoded demo client, so the scores had nothing to do with
 /// whoever was actually logged in.
-final recommendationsForClientProvider =
-    FutureProvider<List<RankedArtisan>>((ref) async {
+final recommendationsForClientProvider = FutureProvider<List<RankedArtisan>>((
+  ref,
+) async {
   final me = ref.watch(authStateProvider).valueOrNull;
   if (me == null) return const [];
 
@@ -20,7 +21,8 @@ final recommendationsForClientProvider =
 
   // What the client has actually booked before, which is what the engine
   // treats as their preferred trades.
-  final bookings = ref.watch(clientBookingsProvider(me.uid)).valueOrNull ?? const [];
+  final bookings =
+      ref.watch(clientBookingsProvider(me.uid)).valueOrNull ?? const [];
   final bookedCategoryIds = bookings
       .map((b) => b.categoryId)
       .where((id) => id.isNotEmpty)
@@ -35,7 +37,9 @@ final recommendationsForClientProvider =
     longitude: me.longitude,
   );
 
-  return ref.watch(recommendationEngineProvider).recommendForClient(
+  return ref
+      .watch(recommendationEngineProvider)
+      .recommendForClient(
         artisans: artisans,
         client: client,
         userLat: me.latitude,
@@ -46,18 +50,23 @@ final recommendationsForClientProvider =
 });
 
 final nearbyArtisansProvider =
-    FutureProvider.family<List<RankedArtisan>, ({double lat, double lon})>(
-  (ref, coords) async {
-    final artisans = await ref.watch(artisanRepositoryProvider).listAll();
-    return ref.watch(recommendationEngineProvider).nearbyArtisans(
-          artisans: artisans,
-          userLat: coords.lat,
-          userLng: coords.lon,
-        );
-  },
-);
+    FutureProvider.family<List<RankedArtisan>, ({double lat, double lon})>((
+      ref,
+      coords,
+    ) async {
+      final artisans = await ref.watch(artisanRepositoryProvider).listAll();
+      return ref
+          .watch(recommendationEngineProvider)
+          .nearbyArtisans(
+            artisans: artisans,
+            userLat: coords.lat,
+            userLng: coords.lon,
+          );
+    });
 
-final topRatedArtisansProvider = FutureProvider<List<RankedArtisan>>((ref) async {
+final topRatedArtisansProvider = FutureProvider<List<RankedArtisan>>((
+  ref,
+) async {
   final artisans = await ref.watch(artisanRepositoryProvider).listAll();
   return ref
       .watch(recommendationEngineProvider)
@@ -66,8 +75,9 @@ final topRatedArtisansProvider = FutureProvider<List<RankedArtisan>>((ref) async
       .toList();
 });
 
-final mostBookedArtisansProvider =
-    FutureProvider<List<RankedArtisan>>((ref) async {
+final mostBookedArtisansProvider = FutureProvider<List<RankedArtisan>>((
+  ref,
+) async {
   final artisans = await ref.watch(artisanRepositoryProvider).listAll();
   return ref
       .watch(recommendationEngineProvider)
@@ -76,8 +86,9 @@ final mostBookedArtisansProvider =
       .toList();
 });
 
-final recentlyActiveArtisansProvider =
-    FutureProvider<List<RankedArtisan>>((ref) async {
+final recentlyActiveArtisansProvider = FutureProvider<List<RankedArtisan>>((
+  ref,
+) async {
   final artisans = await ref.watch(artisanRepositoryProvider).listAll();
   return ref
       .watch(recommendationEngineProvider)

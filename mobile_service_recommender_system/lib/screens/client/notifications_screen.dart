@@ -70,9 +70,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   /// here rather than assuming one.
   static String? _destinationFor(NotificationModel n) {
     final data = n.data;
-    final reference = (data['referenceId'] ??
-        data['bookingId'] ??
-        data['chatId']) as String?;
+    final reference =
+        (data['referenceId'] ?? data['bookingId'] ?? data['chatId']) as String?;
     if (reference == null || reference.isEmpty) return null;
 
     if (n.type.startsWith('booking')) {
@@ -135,15 +134,19 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                   title: Text(
                     item.title,
                     style: AppTextStyles.titleSmall().copyWith(
-                      fontWeight:
-                          item.isRead ? FontWeight.w500 : FontWeight.w700,
+                      fontWeight: item.isRead
+                          ? FontWeight.w500
+                          : FontWeight.w700,
                     ),
                   ),
                   subtitle: item.body.isEmpty ? null : Text(item.body),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(_ago(item.createdAt), style: AppTextStyles.caption()),
+                      Text(
+                        _ago(item.createdAt),
+                        style: AppTextStyles.caption(),
+                      ),
                       if (canOpen)
                         Icon(Icons.chevron_right, color: scheme.outline),
                     ],

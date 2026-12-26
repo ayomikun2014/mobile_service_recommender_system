@@ -6,7 +6,9 @@ import '../services/supabase_service.dart';
 
 class FavoriteRepository {
   FavoriteRepository({SupabaseClient? client})
-      : _client = client ?? (SupabaseService.isDemoMode ? null : Supabase.instance.client);
+    : _client =
+          client ??
+          (SupabaseService.isDemoMode ? null : Supabase.instance.client);
 
   final SupabaseClient? _client;
   final List<FavoriteModel> _demoFavorites = [];
@@ -78,7 +80,10 @@ class FavoriteRepository {
     if (SupabaseService.isDemoMode || client == null) {
       return _demoFavorites.where((f) => f.clientId == clientId).toList();
     }
-    final res = await client.from('favorites').select().eq('client_id', clientId);
+    final res = await client
+        .from('favorites')
+        .select()
+        .eq('client_id', clientId);
     final favorites = (res as List)
         .map((d) => FavoriteModel.fromMap(d, id: d['id']))
         .toList();
@@ -106,9 +111,7 @@ class FavoriteRepository {
           .select('id, business_name, full_name, photo_url')
           .inFilter('id', needsDetails);
 
-      final byId = {
-        for (final r in rows as List) r['id'] as String: r,
-      };
+      final byId = {for (final r in rows as List) r['id'] as String: r};
 
       return favorites.map((f) {
         final row = byId[f.artisanId];

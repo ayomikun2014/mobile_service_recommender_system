@@ -42,15 +42,12 @@ class ArtisanDetailScreen extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
 
     try {
-      final thread = await ref.read(chatRepositoryProvider).getOrCreateChat(
-            userIdA: myId,
-            userIdB: artisan.id,
-          );
+      final thread = await ref
+          .read(chatRepositoryProvider)
+          .getOrCreateChat(userIdA: myId, userIdB: artisan.id);
       router.push(AppRoutes.chatThreadPath(thread.id), extra: artisan.name);
     } catch (e) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(AppError.message(e))),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(AppError.message(e))));
     }
   }
 
@@ -77,11 +74,12 @@ class ArtisanDetailScreen extends ConsumerWidget {
           ];
     // Real reviews and portfolio items from the shared tables, so what an
     // artisan posts in either app shows up here.
-    final reviews = ref.watch(artisanReviewsProvider(artisanId)).valueOrNull ??
+    final reviews =
+        ref.watch(artisanReviewsProvider(artisanId)).valueOrNull ??
         const <ReviewModel>[];
     final portfolioItems =
         ref.watch(artisanPortfolioProvider(artisanId)).valueOrNull ??
-            const <PortfolioModel>[];
+        const <PortfolioModel>[];
 
     return Scaffold(
       body: CustomScrollView(
@@ -199,7 +197,8 @@ class ArtisanDetailScreen extends ConsumerWidget {
                         TextButton.icon(
                           icon: const Icon(Icons.collections_rounded, size: 18),
                           label: Text(
-                              'View all (${artisan.galleryImages.length})'),
+                            'View all (${artisan.galleryImages.length})',
+                          ),
                           onPressed: () => ImageGalleryDialog.open(
                             context,
                             urls: artisan.galleryImages,
@@ -239,7 +238,9 @@ class ArtisanDetailScreen extends ConsumerWidget {
                       height: 120,
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.surfaceContainerHighest,
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: const Center(
@@ -335,7 +336,8 @@ class _PortfolioPreview extends StatelessWidget {
                       ? Container(
                           width: 100,
                           height: 100,
-                          color: scheme.surfaceContainerHighest)
+                          color: scheme.surfaceContainerHighest,
+                        )
                       : Image.network(
                           images.first,
                           width: 100,
@@ -355,7 +357,9 @@ class _PortfolioPreview extends StatelessWidget {
                     right: 6,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 3),
+                        horizontal: 6,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.black54,
                         borderRadius: BorderRadius.circular(20),
@@ -363,12 +367,19 @@ class _PortfolioPreview extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.collections,
-                              size: 11, color: Colors.white),
+                          const Icon(
+                            Icons.collections,
+                            size: 11,
+                            color: Colors.white,
+                          ),
                           const SizedBox(width: 3),
-                          Text('${images.length}',
-                              style: const TextStyle(
-                                  color: Colors.white, fontSize: 10)),
+                          Text(
+                            '${images.length}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 10,
+                            ),
+                          ),
                         ],
                       ),
                     ),

@@ -43,7 +43,9 @@ class ArtisanSearchFilters {
 
 class ArtisanRepository {
   ArtisanRepository({SupabaseClient? client})
-      : _client = client ?? (SupabaseService.isDemoMode ? null : Supabase.instance.client);
+    : _client =
+          client ??
+          (SupabaseService.isDemoMode ? null : Supabase.instance.client);
 
   final SupabaseClient? _client;
   final List<ArtisanModel> _demoArtisans = List.from(DemoData.artisans);
@@ -57,7 +59,11 @@ class ArtisanRepository {
         return null;
       }
     }
-    final res = await client.from('artisans').select().eq('id', artisanId).maybeSingle();
+    final res = await client
+        .from('artisans')
+        .select()
+        .eq('id', artisanId)
+        .maybeSingle();
     if (res == null) return null;
     return ArtisanModel.fromMap(res, id: res['id'] ?? artisanId);
   }
@@ -81,7 +87,10 @@ class ArtisanRepository {
       if (idx >= 0) _demoArtisans[idx] = artisan;
       return;
     }
-    await client.from('artisans').update(artisan.toMap()).eq('id', artisan.userId);
+    await client
+        .from('artisans')
+        .update(artisan.toMap())
+        .eq('id', artisan.userId);
   }
 
   Future<void> delete(String artisanId) async {
@@ -93,9 +102,11 @@ class ArtisanRepository {
     await client.from('artisans').delete().eq('id', artisanId);
   }
 
-  Future<void> approve(String id) => _setStatus(id, AppConstants.artisanStatusApproved);
+  Future<void> approve(String id) =>
+      _setStatus(id, AppConstants.artisanStatusApproved);
 
-  Future<void> suspend(String id) => _setStatus(id, AppConstants.artisanStatusSuspended);
+  Future<void> suspend(String id) =>
+      _setStatus(id, AppConstants.artisanStatusSuspended);
 
   /// Toggles whether the artisan accepts new bookings. Read by the client
   /// listings in both apps.
@@ -109,10 +120,13 @@ class ArtisanRepository {
       }
       return;
     }
-    await client.from('artisans').update({
-      'services': services.map((s) => s.toMap()).toList(),
-      'updated_at': DateTime.now().toIso8601String(),
-    }).eq('id', id);
+    await client
+        .from('artisans')
+        .update({
+          'services': services.map((s) => s.toMap()).toList(),
+          'updated_at': DateTime.now().toIso8601String(),
+        })
+        .eq('id', id);
   }
 
   Future<void> setAvailability(String id, bool available) async {
@@ -120,14 +134,19 @@ class ArtisanRepository {
     if (SupabaseService.isDemoMode || client == null) {
       final idx = _demoArtisans.indexWhere((a) => a.userId == id);
       if (idx >= 0) {
-        _demoArtisans[idx] = _demoArtisans[idx].copyWith(isAvailable: available);
+        _demoArtisans[idx] = _demoArtisans[idx].copyWith(
+          isAvailable: available,
+        );
       }
       return;
     }
-    await client.from('artisans').update({
-      'is_available': available,
-      'updated_at': DateTime.now().toIso8601String(),
-    }).eq('id', id);
+    await client
+        .from('artisans')
+        .update({
+          'is_available': available,
+          'updated_at': DateTime.now().toIso8601String(),
+        })
+        .eq('id', id);
   }
 
   Future<void> _setStatus(String id, String status) async {
@@ -143,10 +162,13 @@ class ArtisanRepository {
       return;
     }
     // The shared table has no `is_approved` column — approval is the status.
-    await client.from('artisans').update({
-      'status': status,
-      'updated_at': DateTime.now().toIso8601String(),
-    }).eq('id', id);
+    await client
+        .from('artisans')
+        .update({
+          'status': status,
+          'updated_at': DateTime.now().toIso8601String(),
+        })
+        .eq('id', id);
   }
 
   Future<List<ArtisanModel>> listAll({ArtisanSearchFilters? filters}) async {
@@ -193,8 +215,8 @@ class ArtisanRepository {
       }
       if (filters.query != null && filters.query!.trim().isNotEmpty) {
         final q = filters.query!.toLowerCase();
-        final haystack =
-            '${a.businessName} ${a.description} ${a.address}'.toLowerCase();
+        final haystack = '${a.businessName} ${a.description} ${a.address}'
+            .toLowerCase();
         if (!haystack.contains(q)) return false;
       }
       return true;
@@ -214,9 +236,10 @@ class ArtisanRepository {
         .from('artisans')
         .stream(primaryKey: ['id'])
         .eq('status', AppConstants.artisanStatusApproved)
-        .map((list) => list
-            .map((d) => ArtisanModel.fromMap(d, id: d['id']))
-            .toList());
+        .map(
+          (list) =>
+              list.map((d) => ArtisanModel.fromMap(d, id: d['id'])).toList(),
+        );
   }
 
   Future<void> updateRatingAggregate({
@@ -235,10 +258,13 @@ class ArtisanRepository {
       }
       return;
     }
-    await client.from('artisans').update({
-      'rating_avg': averageRating,
-      'rating_count': reviewCount,
-      'updated_at': DateTime.now().toIso8601String(),
-    }).eq('id', artisanId);
+    await client
+        .from('artisans')
+        .update({
+          'rating_avg': averageRating,
+          'rating_count': reviewCount,
+          'updated_at': DateTime.now().toIso8601String(),
+        })
+        .eq('id', artisanId);
   }
 }

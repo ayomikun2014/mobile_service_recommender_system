@@ -134,21 +134,26 @@ class BookingModel {
       artisanId: (map['artisanId'] ?? map['artisan_id']) as String? ?? '',
       // service_id has no column on the shared table — the category is the
       // service identifier there.
-      serviceId: (map['serviceId'] ?? map['service_id'] ?? map['category_id'])
+      serviceId:
+          (map['serviceId'] ?? map['service_id'] ?? map['category_id'])
               as String? ??
           '',
       // The companion app stores the trade name in `trade`.
       serviceName:
-          (map['serviceName'] ?? map['service_name'] ?? map['trade']) as String? ??
-              '',
+          (map['serviceName'] ?? map['service_name'] ?? map['trade'])
+              as String? ??
+          '',
       categoryId: (map['categoryId'] ?? map['category_id']) as String? ?? '',
       description: map['description'] as String? ?? '',
       images: List<String>.from(map['images'] as List? ?? const []),
-      scheduledDate:
-          _parseDate(map['date_time'] ?? map['scheduledDate'] ?? map['scheduled_date']),
-      scheduledTime: (map['preferred_time'] ??
-              map['scheduledTime'] ??
-              map['scheduled_time']) as String? ??
+      scheduledDate: _parseDate(
+        map['date_time'] ?? map['scheduledDate'] ?? map['scheduled_date'],
+      ),
+      scheduledTime:
+          (map['preferred_time'] ??
+                  map['scheduledTime'] ??
+                  map['scheduled_time'])
+              as String? ??
           '',
       status: map['status'] as String? ?? 'pending',
       price: (map['price'] as num?)?.toDouble() ?? 0,
@@ -159,14 +164,17 @@ class BookingModel {
       artisanName: (map['artisanName'] ?? map['artisan_name']) as String? ?? '',
       createdAt: _parseDate(map['createdAt'] ?? map['created_at']),
       updatedAt: _parseDate(map['updatedAt'] ?? map['updated_at']),
-      cancellationReason: (map['cancellationReason'] ?? map['cancellation_reason']) as String?,
-      rejectionReason: (map['rejectionReason'] ?? map['rejection_reason']) as String?,
-      proposedPrice:
-          ((map['proposed_price'] ?? map['proposedPrice']) as num?)?.toDouble(),
+      cancellationReason:
+          (map['cancellationReason'] ?? map['cancellation_reason']) as String?,
+      rejectionReason:
+          (map['rejectionReason'] ?? map['rejection_reason']) as String?,
+      proposedPrice: ((map['proposed_price'] ?? map['proposedPrice']) as num?)
+          ?.toDouble(),
       proposedPriceBy:
           (map['proposed_price_by'] ?? map['proposedPriceBy']) as String?,
       paymentStatus:
-          (map['payment_status'] ?? map['paymentStatus']) as String? ?? 'unpaid',
+          (map['payment_status'] ?? map['paymentStatus']) as String? ??
+          'unpaid',
       paymentMethod: (map['payment_method'] ?? map['paymentMethod']) as String?,
       paidAt: (map['paid_at'] ?? map['paidAt']) != null
           ? _parseDate(map['paid_at'] ?? map['paidAt'])
@@ -176,37 +184,37 @@ class BookingModel {
   }
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'client_id': clientId,
-        'artisan_id': artisanId,
-        // `service_name` is this app's column; `trade` is the one the
-        // companion app renders, so write both to keep the row readable
-        // from either side.
-        'service_name': serviceName,
-        'trade': serviceName,
-        'category_id': categoryId.isNotEmpty ? categoryId : serviceId,
-        'description': description,
-        'images': images,
-        'date_time': scheduledDate.toIso8601String(),
-        'preferred_time': scheduledTime,
-        'status': status,
-        'price': price,
-        'address': address,
-        'latitude': latitude,
-        'longitude': longitude,
-        'client_name': clientName,
-        'artisan_name': artisanName,
-        'created_at': createdAt.toIso8601String(),
-        'updated_at': updatedAt.toIso8601String(),
-        'cancellation_reason': cancellationReason,
-        'rejection_reason': rejectionReason,
-        'proposed_price': proposedPrice,
-        'proposed_price_by': proposedPriceBy,
-        'payment_status': paymentStatus,
-        'payment_method': paymentMethod,
-        'paid_at': paidAt?.toIso8601String(),
-        'final_cost': finalCost,
-      };
+    'id': id,
+    'client_id': clientId,
+    'artisan_id': artisanId,
+    // `service_name` is this app's column; `trade` is the one the
+    // companion app renders, so write both to keep the row readable
+    // from either side.
+    'service_name': serviceName,
+    'trade': serviceName,
+    'category_id': categoryId.isNotEmpty ? categoryId : serviceId,
+    'description': description,
+    'images': images,
+    'date_time': scheduledDate.toIso8601String(),
+    'preferred_time': scheduledTime,
+    'status': status,
+    'price': price,
+    'address': address,
+    'latitude': latitude,
+    'longitude': longitude,
+    'client_name': clientName,
+    'artisan_name': artisanName,
+    'created_at': createdAt.toIso8601String(),
+    'updated_at': updatedAt.toIso8601String(),
+    'cancellation_reason': cancellationReason,
+    'rejection_reason': rejectionReason,
+    'proposed_price': proposedPrice,
+    'proposed_price_by': proposedPriceBy,
+    'payment_status': paymentStatus,
+    'payment_method': paymentMethod,
+    'paid_at': paidAt?.toIso8601String(),
+    'final_cost': finalCost,
+  };
 
   BookingModel copyWith({
     String? id,

@@ -68,8 +68,11 @@ class _BankDetailsScreenState extends ConsumerState<BankDetailsScreen> {
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Please check the highlighted fields and try again.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please check the highlighted fields and try again.'),
+        ),
+      );
       return;
     }
 
@@ -79,7 +82,9 @@ class _BankDetailsScreenState extends ConsumerState<BankDetailsScreen> {
 
     setState(() => _saving = true);
     try {
-      await ref.read(artisanRepositoryProvider).update(
+      await ref
+          .read(artisanRepositoryProvider)
+          .update(
             artisan.copyWith(
               bankName: _bankName.text.trim(),
               bankAccountNumber: _accountNumber.text.trim(),
@@ -88,12 +93,13 @@ class _BankDetailsScreenState extends ConsumerState<BankDetailsScreen> {
           );
       if (!mounted) return;
       messenger.showSnackBar(
-          const SnackBar(content: Text('Bank details saved')));
+        const SnackBar(content: Text('Bank details saved')),
+      );
       Navigator.of(context).maybePop();
     } catch (e) {
-      messenger.showSnackBar(SnackBar(
-          content: Text(
-              'Could not save: ${AppError.message(e)}')));
+      messenger.showSnackBar(
+        SnackBar(content: Text('Could not save: ${AppError.message(e)}')),
+      );
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -106,71 +112,73 @@ class _BankDetailsScreenState extends ConsumerState<BankDetailsScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _artisan == null
-              ? const Center(child: Text('Artisan profile not found'))
-              : Form(
-                  key: _formKey,
-                  child: ListView(
-                    padding: const EdgeInsets.all(24),
-                    children: [
-                      Text('Where you get paid',
-                          style: AppTextStyles.headlineSmall()),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Used to settle completed jobs. Only you and the '
-                        'administrators can see this.',
-                        style: AppTextStyles.bodyMedium(
-                          color: Theme.of(context).colorScheme.outline,
-                        ),
-                      ),
-                      const SizedBox(height: 24),
-                      AppTextField(
-                        controller: _bankName,
-                        label: 'Bank name',
-                        hint: 'e.g. First Bank',
-                        prefixIcon: const Icon(Icons.account_balance_outlined),
-                        validator: (v) => (v == null || v.trim().isEmpty)
-                            ? 'Enter your bank name'
-                            : null,
-                      ),
-                      const SizedBox(height: 16),
-                      AppTextField(
-                        controller: _accountNumber,
-                        label: 'Account number',
-                        hint: '10 digits',
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(10),
-                        ],
-                        prefixIcon: const Icon(Icons.numbers_outlined),
-                        validator: (v) {
-                          final t = (v ?? '').trim();
-                          if (t.isEmpty) return 'Enter your account number';
-                          if (t.length != 10) {
-                            return 'A Nigerian account number is 10 digits';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 16),
-                      AppTextField(
-                        controller: _accountName,
-                        label: 'Account name',
-                        hint: 'Name exactly as it appears on the account',
-                        prefixIcon: const Icon(Icons.person_outline),
-                        validator: (v) => (v == null || v.trim().isEmpty)
-                            ? 'Enter the account name'
-                            : null,
-                      ),
-                      const SizedBox(height: 32),
-                      AppButton(
-                        label: 'Save bank details',
-                        isLoading: _saving,
-                        onPressed: _save,
-                      ),
-                    ],
+          ? const Center(child: Text('Artisan profile not found'))
+          : Form(
+              key: _formKey,
+              child: ListView(
+                padding: const EdgeInsets.all(24),
+                children: [
+                  Text(
+                    'Where you get paid',
+                    style: AppTextStyles.headlineSmall(),
                   ),
-                ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Used to settle completed jobs. Only you and the '
+                    'administrators can see this.',
+                    style: AppTextStyles.bodyMedium(
+                      color: Theme.of(context).colorScheme.outline,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  AppTextField(
+                    controller: _bankName,
+                    label: 'Bank name',
+                    hint: 'e.g. First Bank',
+                    prefixIcon: const Icon(Icons.account_balance_outlined),
+                    validator: (v) => (v == null || v.trim().isEmpty)
+                        ? 'Enter your bank name'
+                        : null,
+                  ),
+                  const SizedBox(height: 16),
+                  AppTextField(
+                    controller: _accountNumber,
+                    label: 'Account number',
+                    hint: '10 digits',
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(10),
+                    ],
+                    prefixIcon: const Icon(Icons.numbers_outlined),
+                    validator: (v) {
+                      final t = (v ?? '').trim();
+                      if (t.isEmpty) return 'Enter your account number';
+                      if (t.length != 10) {
+                        return 'A Nigerian account number is 10 digits';
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  AppTextField(
+                    controller: _accountName,
+                    label: 'Account name',
+                    hint: 'Name exactly as it appears on the account',
+                    prefixIcon: const Icon(Icons.person_outline),
+                    validator: (v) => (v == null || v.trim().isEmpty)
+                        ? 'Enter the account name'
+                        : null,
+                  ),
+                  const SizedBox(height: 32),
+                  AppButton(
+                    label: 'Save bank details',
+                    isLoading: _saving,
+                    onPressed: _save,
+                  ),
+                ],
+              ),
+            ),
     );
   }
 }

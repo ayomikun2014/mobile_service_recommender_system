@@ -6,11 +6,7 @@ import 'package:mobile_service_recommender_system/widgets/status_chip.dart';
 import 'package:mobile_service_recommender_system/utils/formatters.dart';
 
 class BookingCard extends StatelessWidget {
-  const BookingCard({
-    super.key,
-    required this.booking,
-    this.onTap,
-  });
+  const BookingCard({super.key, required this.booking, this.onTap});
 
   final BookingModel booking;
   final VoidCallback? onTap;
@@ -19,8 +15,9 @@ class BookingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final date = booking.scheduledAt;
     final dateStr = DateFormat.yMMMd().add_jm().format(date);
-    final serviceLabel =
-        booking.serviceName.isEmpty ? 'Service' : booking.serviceName;
+    final serviceLabel = booking.serviceName.isEmpty
+        ? 'Service'
+        : booking.serviceName;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -45,10 +42,7 @@ class BookingCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               if (booking.artisanName.isNotEmpty)
-                Text(
-                  booking.artisanName,
-                  style: AppTextStyles.bodyMedium(),
-                ),
+                Text(booking.artisanName, style: AppTextStyles.bodyMedium()),
               const SizedBox(height: 4),
               Row(
                 children: [

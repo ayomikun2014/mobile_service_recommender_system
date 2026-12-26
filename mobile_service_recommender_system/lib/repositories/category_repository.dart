@@ -7,7 +7,9 @@ import '../services/supabase_service.dart';
 
 class CategoryRepository {
   CategoryRepository({SupabaseClient? client})
-      : _client = client ?? (SupabaseService.isDemoMode ? null : Supabase.instance.client);
+    : _client =
+          client ??
+          (SupabaseService.isDemoMode ? null : Supabase.instance.client);
 
   final SupabaseClient? _client;
   List<CategoryModel> _demoCategories = List.from(DemoData.categories);
@@ -86,7 +88,10 @@ class CategoryRepository {
       if (idx >= 0) _demoCategories[idx] = category;
       return;
     }
-    await client.from('categories').update(category.toMap()).eq('id', category.id);
+    await client
+        .from('categories')
+        .update(category.toMap())
+        .eq('id', category.id);
   }
 
   Future<void> delete(String id) async {

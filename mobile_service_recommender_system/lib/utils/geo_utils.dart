@@ -7,15 +7,11 @@ abstract final class GeoUtils {
   static const double _earthRadiusKm = 6371.0;
 
   /// Haversine distance between two WGS84 points in kilometers.
-  static double distanceKm(
-    double lat1,
-    double lon1,
-    double lat2,
-    double lon2,
-  ) {
+  static double distanceKm(double lat1, double lon1, double lat2, double lon2) {
     final dLat = _toRadians(lat2 - lat1);
     final dLon = _toRadians(lon2 - lon1);
-    final a = math.sin(dLat / 2) * math.sin(dLat / 2) +
+    final a =
+        math.sin(dLat / 2) * math.sin(dLat / 2) +
         math.cos(_toRadians(lat1)) *
             math.cos(_toRadians(lat2)) *
             math.sin(dLon / 2) *
@@ -35,7 +31,8 @@ abstract final class GeoUtils {
     final phi2 = _toRadians(lat2);
     final deltaLambda = _toRadians(lon2 - lon1);
     final y = math.sin(deltaLambda) * math.cos(phi2);
-    final x = math.cos(phi1) * math.sin(phi2) -
+    final x =
+        math.cos(phi1) * math.sin(phi2) -
         math.sin(phi1) * math.cos(phi2) * math.cos(deltaLambda);
     final theta = math.atan2(y, x);
     return (_toDegrees(theta) + 360) % 360;
@@ -72,12 +69,7 @@ abstract final class GeoUtils {
     final withDistance = items.map((item) {
       return (
         item: item,
-        distance: distanceKm(
-          originLat,
-          originLon,
-          getLat(item),
-          getLon(item),
-        ),
+        distance: distanceKm(originLat, originLon, getLat(item), getLon(item)),
       );
     }).toList();
     withDistance.sort((a, b) => a.distance.compareTo(b.distance));
@@ -94,12 +86,7 @@ abstract final class GeoUtils {
   }) {
     return {
       for (final item in items)
-        item: distanceKm(
-          originLat,
-          originLon,
-          getLat(item),
-          getLon(item),
-        ),
+        item: distanceKm(originLat, originLon, getLat(item), getLon(item)),
     };
   }
 
@@ -118,8 +105,7 @@ abstract final class GeoUtils {
     double lon1,
     double lat2,
     double lon2,
-  ) =>
-      distanceKm(lat1, lon1, lat2, lon2);
+  ) => distanceKm(lat1, lon1, lat2, lon2);
 
   static double proximityScore(double distanceKmValue, {double maxKm = 50}) {
     if (distanceKmValue <= 0) return 1;
@@ -137,8 +123,7 @@ double haversineDistanceKm(
   double lon1,
   double lat2,
   double lon2,
-) =>
-    GeoUtils.haversineDistanceKm(lat1, lon1, lat2, lon2);
+) => GeoUtils.haversineDistanceKm(lat1, lon1, lat2, lon2);
 
 double distanceProximityScore(double distanceKm, {double maxKm = 50}) =>
     GeoUtils.proximityScore(distanceKm, maxKm: maxKm);

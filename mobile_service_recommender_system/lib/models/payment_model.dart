@@ -33,15 +33,15 @@ class PaymentModel {
   }
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'booking_id': bookingId,
-        'user_id': userId,
-        'amount': amount,
-        'currency': currency,
-        'reference': reference,
-        'status': status,
-        'created_at': createdAt.toIso8601String(),
-      };
+    'id': id,
+    'booking_id': bookingId,
+    'user_id': userId,
+    'amount': amount,
+    'currency': currency,
+    'reference': reference,
+    'status': status,
+    'created_at': createdAt.toIso8601String(),
+  };
 
   static DateTime _parseDate(dynamic value) {
     if (value is DateTime) return value;

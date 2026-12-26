@@ -40,8 +40,9 @@ class _PortfolioScreenState extends ConsumerState<PortfolioScreen> {
       return;
     }
     try {
-      final items =
-          await ref.read(portfolioRepositoryProvider).listForArtisan(me.uid);
+      final items = await ref
+          .read(portfolioRepositoryProvider)
+          .listForArtisan(me.uid);
       if (mounted) setState(() => _items = items);
     } catch (e) {
       if (mounted) _snack('Could not load portfolio: ${_clean(e)}');
@@ -50,8 +51,9 @@ class _PortfolioScreenState extends ConsumerState<PortfolioScreen> {
     }
   }
 
-  void _snack(String message) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(message)));
+  void _snack(String message) => ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(SnackBar(content: Text(message)));
 
   String _clean(Object e) => AppError.message(e);
 
@@ -75,7 +77,8 @@ class _PortfolioScreenState extends ConsumerState<PortfolioScreen> {
             final picked = await _picker.pickMultiImage(imageQuality: 80);
             if (picked.isEmpty) return;
             setDialogState(
-                () => images.addAll(picked.map((x) => File(x.path))));
+              () => images.addAll(picked.map((x) => File(x.path))),
+            );
           }
 
           return AlertDialog(
@@ -96,8 +99,12 @@ class _PortfolioScreenState extends ConsumerState<PortfolioScreen> {
                           children: [
                             ClipRRect(
                               borderRadius: BorderRadius.circular(10),
-                              child: Image.file(images[i],
-                                  height: 100, width: 100, fit: BoxFit.cover),
+                              child: Image.file(
+                                images[i],
+                                height: 100,
+                                width: 100,
+                                fit: BoxFit.cover,
+                              ),
                             ),
                             Positioned(
                               top: 2,
@@ -114,16 +121,20 @@ class _PortfolioScreenState extends ConsumerState<PortfolioScreen> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Text('${images.length} selected',
-                        style: Theme.of(context).textTheme.bodySmall),
+                    Text(
+                      '${images.length} selected',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
                     const SizedBox(height: 8),
                   ],
                   OutlinedButton.icon(
                     onPressed: pick,
                     icon: const Icon(Icons.add_photo_alternate_outlined),
-                    label: Text(images.isEmpty
-                        ? 'Add photos (required)'
-                        : 'Add more photos'),
+                    label: Text(
+                      images.isEmpty
+                          ? 'Add photos (required)'
+                          : 'Add more photos',
+                    ),
                   ),
                   if (images.isEmpty)
                     Padding(
@@ -131,8 +142,8 @@ class _PortfolioScreenState extends ConsumerState<PortfolioScreen> {
                       child: Text(
                         'At least one photo is required.',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Theme.of(context).colorScheme.error,
-                            ),
+                          color: Theme.of(context).colorScheme.error,
+                        ),
                       ),
                     ),
                   const SizedBox(height: 12),
@@ -152,11 +163,13 @@ class _PortfolioScreenState extends ConsumerState<PortfolioScreen> {
             ),
             actions: [
               TextButton(
-                  onPressed: () => Navigator.pop(ctx, false),
-                  child: const Text('Cancel')),
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Cancel'),
+              ),
               ElevatedButton(
-                  onPressed: canSave ? () => Navigator.pop(ctx, true) : null,
-                  child: const Text('Add')),
+                onPressed: canSave ? () => Navigator.pop(ctx, true) : null,
+                child: const Text('Add'),
+              ),
             ],
           );
         },
@@ -171,10 +184,13 @@ class _PortfolioScreenState extends ConsumerState<PortfolioScreen> {
       final urls = <String>[];
       for (final file in images) {
         urls.add(
-            await storage.uploadBusinessImage(artisanId: me.uid, file: file));
+          await storage.uploadBusinessImage(artisanId: me.uid, file: file),
+        );
       }
 
-      await ref.read(portfolioRepositoryProvider).add(
+      await ref
+          .read(portfolioRepositoryProvider)
+          .add(
             artisanId: me.uid,
             title: titleController.text.trim(),
             description: descController.text.trim(),
@@ -198,11 +214,13 @@ class _PortfolioScreenState extends ConsumerState<PortfolioScreen> {
         content: Text('Remove ${item.title} from your portfolio?'),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
           TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Delete')),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Delete'),
+          ),
         ],
       ),
     );
@@ -229,37 +247,37 @@ class _PortfolioScreenState extends ConsumerState<PortfolioScreen> {
             ? const SizedBox(
                 width: 18,
                 height: 18,
-                child: CircularProgressIndicator(strokeWidth: 2))
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
             : const Icon(Icons.add),
         label: const Text('Add work'),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _items.isEmpty
-              ? const EmptyState(
-                  title: 'No work posted yet',
-                  message:
-                      'Add photos of jobs you have completed so clients can see your work.',
-                  icon: Icons.photo_library_outlined,
-                )
-              : RefreshIndicator(
-                  onRefresh: _load,
-                  child: GridView.builder(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: 12,
-                      mainAxisSpacing: 12,
-                      childAspectRatio: 0.82,
-                    ),
-                    itemCount: _items.length,
-                    itemBuilder: (_, i) => _PortfolioTile(
-                      item: _items[i],
-                      onDelete: () => _delete(_items[i]),
-                    ),
-                  ),
+          ? const EmptyState(
+              title: 'No work posted yet',
+              message:
+                  'Add photos of jobs you have completed so clients can see your work.',
+              icon: Icons.photo_library_outlined,
+            )
+          : RefreshIndicator(
+              onRefresh: _load,
+              child: GridView.builder(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 0.82,
                 ),
+                itemCount: _items.length,
+                itemBuilder: (_, i) => _PortfolioTile(
+                  item: _items[i],
+                  onDelete: () => _delete(_items[i]),
+                ),
+              ),
+            ),
     );
   }
 }
@@ -313,8 +331,10 @@ class _PortfolioTile extends StatelessWidget {
                     top: 8,
                     right: 8,
                     child: Container(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.black54,
                         borderRadius: BorderRadius.circular(20),
@@ -322,12 +342,19 @@ class _PortfolioTile extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.collections,
-                              size: 13, color: Colors.white),
+                          const Icon(
+                            Icons.collections,
+                            size: 13,
+                            color: Colors.white,
+                          ),
                           const SizedBox(width: 4),
-                          Text('${images.length}',
-                              style: const TextStyle(
-                                  color: Colors.white, fontSize: 11)),
+                          Text(
+                            '${images.length}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 11,
+                            ),
+                          ),
                         ],
                       ),
                     ),

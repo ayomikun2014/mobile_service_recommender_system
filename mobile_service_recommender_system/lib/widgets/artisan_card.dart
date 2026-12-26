@@ -6,12 +6,7 @@ import 'package:mobile_service_recommender_system/widgets/profile_avatar.dart';
 import 'package:mobile_service_recommender_system/widgets/rating_stars.dart';
 
 class ArtisanCard extends StatelessWidget {
-  const ArtisanCard({
-    super.key,
-    required this.artisan,
-    this.onTap,
-    this.width,
-  });
+  const ArtisanCard({super.key, required this.artisan, this.onTap, this.width});
 
   final ArtisanModel artisan;
   final VoidCallback? onTap;

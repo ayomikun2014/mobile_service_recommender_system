@@ -45,9 +45,13 @@ class ArtisanShell extends ConsumerWidget {
           ),
           NavigationDestination(
             icon: TabIcon(
-                icon: Icons.chat_bubble_outline, count: unreadMessages),
-            selectedIcon:
-                TabIcon(icon: Icons.chat_bubble, count: unreadMessages),
+              icon: Icons.chat_bubble_outline,
+              count: unreadMessages,
+            ),
+            selectedIcon: TabIcon(
+              icon: Icons.chat_bubble,
+              count: unreadMessages,
+            ),
             label: 'Messages',
           ),
           const NavigationDestination(

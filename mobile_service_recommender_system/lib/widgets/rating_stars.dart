@@ -30,11 +30,7 @@ class RatingStars extends StatelessWidget {
           } else {
             icon = Icons.star_outline_rounded;
           }
-          return Icon(
-            icon,
-            size: size,
-            color: AppColors.accentAmber,
-          );
+          return Icon(icon, size: size, color: AppColors.accentAmber);
         }),
         if (showValue) ...[
           const SizedBox(width: 4),

@@ -33,15 +33,15 @@ class NotificationModel {
   }
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'user_id': userId,
-        'title': title,
-        'body': body,
-        'type': type,
-        'data': data,
-        'is_read': isRead,
-        'created_at': createdAt.toIso8601String(),
-      };
+    'id': id,
+    'user_id': userId,
+    'title': title,
+    'body': body,
+    'type': type,
+    'data': data,
+    'is_read': isRead,
+    'created_at': createdAt.toIso8601String(),
+  };
 
   static DateTime _parseDate(dynamic value) {
     if (value is DateTime) return value;

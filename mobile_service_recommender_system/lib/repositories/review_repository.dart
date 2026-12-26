@@ -9,8 +9,10 @@ class ReviewRepository {
   ReviewRepository({
     SupabaseClient? client,
     required ArtisanRepository artisanRepository,
-  })  : _client = client ?? (SupabaseService.isDemoMode ? null : Supabase.instance.client),
-        _artisanRepository = artisanRepository;
+  }) : _client =
+           client ??
+           (SupabaseService.isDemoMode ? null : Supabase.instance.client),
+       _artisanRepository = artisanRepository;
 
   final SupabaseClient? _client;
   final ArtisanRepository _artisanRepository;
@@ -49,7 +51,10 @@ class ReviewRepository {
     if (SupabaseService.isDemoMode || client == null) {
       reviews = _demoReviews.where((r) => r.artisanId == artisanId).toList();
     } else {
-      final res = await client.from('reviews').select().eq('artisan_id', artisanId);
+      final res = await client
+          .from('reviews')
+          .select()
+          .eq('artisan_id', artisanId);
       reviews = (res as List)
           .map((d) => ReviewModel.fromMap(d, id: d['id']))
           .toList();
@@ -70,7 +75,10 @@ class ReviewRepository {
     if (SupabaseService.isDemoMode || client == null) {
       return _demoReviews.where((r) => r.artisanId == artisanId).toList();
     }
-    final res = await client.from('reviews').select().eq('artisan_id', artisanId);
+    final res = await client
+        .from('reviews')
+        .select()
+        .eq('artisan_id', artisanId);
     return (res as List)
         .map((d) => ReviewModel.fromMap(d, id: d['id']))
         .toList();

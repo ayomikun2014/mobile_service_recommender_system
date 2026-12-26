@@ -25,8 +25,10 @@ class ComplaintModel {
     return ComplaintModel(
       id: id ?? map['id'] as String? ?? '',
       reporterId: (map['reporterId'] ?? map['reporter_id']) as String? ?? '',
-      reporterName: (map['reporterName'] ?? map['reporter_name']) as String? ?? '',
-      againstUserId: (map['againstUserId'] ?? map['against_user_id']) as String?,
+      reporterName:
+          (map['reporterName'] ?? map['reporter_name']) as String? ?? '',
+      againstUserId:
+          (map['againstUserId'] ?? map['against_user_id']) as String?,
       subject: map['subject'] as String? ?? '',
       description: map['description'] as String? ?? '',
       status: map['status'] as String? ?? 'open',
@@ -38,16 +40,16 @@ class ComplaintModel {
   }
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'reporter_id': reporterId,
-        'reporter_name': reporterName,
-        'against_user_id': againstUserId,
-        'subject': subject,
-        'description': description,
-        'status': status,
-        'created_at': createdAt.toIso8601String(),
-        'resolved_at': resolvedAt?.toIso8601String(),
-      };
+    'id': id,
+    'reporter_id': reporterId,
+    'reporter_name': reporterName,
+    'against_user_id': againstUserId,
+    'subject': subject,
+    'description': description,
+    'status': status,
+    'created_at': createdAt.toIso8601String(),
+    'resolved_at': resolvedAt?.toIso8601String(),
+  };
 
   static DateTime _parseDate(dynamic value) {
     if (value is DateTime) return value;

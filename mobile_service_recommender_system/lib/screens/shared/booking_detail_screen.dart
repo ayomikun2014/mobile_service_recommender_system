@@ -30,19 +30,24 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
   String _money(double v) => Formatters.currency(v);
 
   /// Runs a repository call, showing a spinner and surfacing any failure.
-  Future<void> _run(Future<void> Function() action, String successMessage) async {
+  Future<void> _run(
+    Future<void> Function() action,
+    String successMessage,
+  ) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
       await action();
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(successMessage)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(successMessage)));
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(AppError.message(e))));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(AppError.message(e))));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -57,7 +62,8 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     double? initial,
   }) async {
     final controller = TextEditingController(
-        text: initial != null && initial > 0 ? initial.toStringAsFixed(0) : '');
+      text: initial != null && initial > 0 ? initial.toStringAsFixed(0) : '',
+    );
     String? error;
 
     final amount = await showDialog<double>(
@@ -77,8 +83,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
           ),
           actions: [
             TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
             ElevatedButton(
               onPressed: () {
                 final v = double.tryParse(controller.text.trim());
@@ -110,8 +117,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
       );
     }
 
-    final serviceLabel =
-        booking.serviceName.isEmpty ? 'Service' : booking.serviceName;
+    final serviceLabel = booking.serviceName.isEmpty
+        ? 'Service'
+        : booking.serviceName;
     final notes = booking.notes;
 
     return Scaffold(
@@ -124,18 +132,30 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
               Row(
                 children: [
                   Expanded(
-                      child: Text(serviceLabel,
-                          style: AppTextStyles.headlineSmall())),
+                    child: Text(
+                      serviceLabel,
+                      style: AppTextStyles.headlineSmall(),
+                    ),
+                  ),
                   StatusChip(status: booking.status),
                 ],
               ),
               const SizedBox(height: 24),
-              _row(Icons.person_outline, 'Artisan',
-                  booking.artisanName.isEmpty ? '—' : booking.artisanName),
-              _row(Icons.schedule, 'Scheduled',
-                  DateFormat.yMMMd().add_jm().format(booking.scheduledAt)),
-              _row(Icons.location_on_outlined, 'Address',
-                  booking.address.isEmpty ? '—' : booking.address),
+              _row(
+                Icons.person_outline,
+                'Artisan',
+                booking.artisanName.isEmpty ? '—' : booking.artisanName,
+              ),
+              _row(
+                Icons.schedule,
+                'Scheduled',
+                DateFormat.yMMMd().add_jm().format(booking.scheduledAt),
+              ),
+              _row(
+                Icons.location_on_outlined,
+                'Address',
+                booking.address.isEmpty ? '—' : booking.address,
+              ),
               _row(Icons.payments_outlined, 'Price', _money(booking.amountDue)),
               if (notes != null && notes.isNotEmpty) ...[
                 const SizedBox(height: 16),
@@ -193,49 +213,59 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     final buttons = <Widget>[];
 
     if (isArtisan && booking.status == 'pending') {
-      buttons.add(Expanded(
-        child: FilledButton.icon(
-          onPressed: () => _updateStatus(booking, accept: true),
-          icon: const Icon(Icons.check_rounded, size: 18),
-          label: const Text('Accept'),
+      buttons.add(
+        Expanded(
+          child: FilledButton.icon(
+            onPressed: () => _updateStatus(booking, accept: true),
+            icon: const Icon(Icons.check_rounded, size: 18),
+            label: const Text('Accept'),
+          ),
         ),
-      ));
+      );
       buttons.add(const SizedBox(width: 12));
-      buttons.add(Expanded(
-        child: OutlinedButton.icon(
-          onPressed: () => _updateStatus(booking, reject: true),
-          icon: const Icon(Icons.close_rounded, size: 18),
-          label: const Text('Decline'),
+      buttons.add(
+        Expanded(
+          child: OutlinedButton.icon(
+            onPressed: () => _updateStatus(booking, reject: true),
+            icon: const Icon(Icons.close_rounded, size: 18),
+            label: const Text('Decline'),
+          ),
         ),
-      ));
+      );
     } else if (isArtisan && booking.status == 'accepted') {
-      buttons.add(Expanded(
-        child: FilledButton.icon(
-          onPressed: () => _updateStatus(booking, start: true),
-          icon: const Icon(Icons.play_arrow_rounded, size: 18),
-          label: const Text('Start job'),
+      buttons.add(
+        Expanded(
+          child: FilledButton.icon(
+            onPressed: () => _updateStatus(booking, start: true),
+            icon: const Icon(Icons.play_arrow_rounded, size: 18),
+            label: const Text('Start job'),
+          ),
         ),
-      ));
+      );
     } else if (isArtisan && booking.status == 'in_progress') {
-      buttons.add(Expanded(
-        child: FilledButton.icon(
-          onPressed: () => _updateStatus(booking, complete: true),
-          icon: const Icon(Icons.done_all_rounded, size: 18),
-          label: const Text('Mark complete'),
+      buttons.add(
+        Expanded(
+          child: FilledButton.icon(
+            onPressed: () => _updateStatus(booking, complete: true),
+            icon: const Icon(Icons.done_all_rounded, size: 18),
+            label: const Text('Mark complete'),
+          ),
         ),
-      ));
+      );
     }
 
     // Paid bookings are no longer cancellable — see canClientCancel.
     if (isClient && booking.canClientCancel) {
       if (buttons.isNotEmpty) buttons.add(const SizedBox(width: 12));
-      buttons.add(Expanded(
-        child: OutlinedButton.icon(
-          onPressed: () => _updateStatus(booking, cancel: true),
-          icon: const Icon(Icons.cancel_outlined, size: 18),
-          label: const Text('Cancel booking'),
+      buttons.add(
+        Expanded(
+          child: OutlinedButton.icon(
+            onPressed: () => _updateStatus(booking, cancel: true),
+            icon: const Icon(Icons.cancel_outlined, size: 18),
+            label: const Text('Cancel booking'),
+          ),
         ),
-      ));
+      );
     }
 
     if (buttons.isEmpty) return const SizedBox.shrink();
@@ -277,9 +307,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     } catch (e) {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(
-            content: Text(
-                'Could not update: ${AppError.message(e)}')));
+        ..showSnackBar(
+          SnackBar(content: Text('Could not update: ${AppError.message(e)}')),
+        );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -332,14 +362,18 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
               Icon(icon, color: tone),
               const SizedBox(width: 10),
               Expanded(child: Text(heading, style: AppTextStyles.titleSmall())),
-              Text(_money(booking.amountDue),
-                  style: AppTextStyles.titleMedium()),
+              Text(
+                _money(booking.amountDue),
+                style: AppTextStyles.titleMedium(),
+              ),
             ],
           ),
           if (proposal != null) ...[
             const SizedBox(height: 10),
-            Text('Agreed price: ${_money(booking.price)}',
-                style: AppTextStyles.caption()),
+            Text(
+              'Agreed price: ${_money(booking.price)}',
+              style: AppTextStyles.caption(),
+            ),
             // Either side can propose. This was hardcoded to "Client
             // proposes", so an artisan's own offer was attributed to the
             // client, directly above a line saying the client had yet to
@@ -348,14 +382,16 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
               booking.proposedPriceBy == me.uid
                   ? 'You propose: ${_money(proposal)}'
                   : '${isClient ? 'The artisan' : 'The client'} proposes: '
-                      '${_money(proposal)}',
+                        '${_money(proposal)}',
               style: AppTextStyles.titleSmall(),
             ),
           ],
           if (booking.isPaid && booking.paymentMethod != null) ...[
             const SizedBox(height: 6),
-            Text(booking.paidWithCash ? 'Paid in cash' : 'Paid online',
-                style: AppTextStyles.caption()),
+            Text(
+              booking.paidWithCash ? 'Paid in cash' : 'Paid online',
+              style: AppTextStyles.caption(),
+            ),
           ],
           const SizedBox(height: 14),
 
@@ -365,8 +401,10 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
 
           // ── Client ─────────────────────────────────────────────────────
           if (isClient && booking.isAwaitingPaymentConfirmation)
-            Text('Waiting for the artisan to confirm your payment.',
-                style: AppTextStyles.caption()),
+            Text(
+              'Waiting for the artisan to confirm your payment.',
+              style: AppTextStyles.caption(),
+            ),
           if (isClient && booking.canClientPay)
             Row(
               children: [
@@ -386,7 +424,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                 ),
               ],
             )
-          else if (isClient && booking.canClientProposePrice && proposal == null)
+          else if (isClient &&
+              booking.canClientProposePrice &&
+              proposal == null)
             OutlinedButton(
               onPressed: () => _proposePrice(booking, me),
               child: const Text('Change price'),
@@ -400,8 +440,10 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
               label: const Text('Confirm cash received'),
             ),
           if (isArtisan && booking.isUnpaid && proposal == null)
-            Text('Waiting for the client to pay.',
-                style: AppTextStyles.caption()),
+            Text(
+              'Waiting for the client to pay.',
+              style: AppTextStyles.caption(),
+            ),
         ],
       ),
     );
@@ -494,11 +536,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     if (amount == null || !mounted) return;
 
     await _run(
-      () => ref.read(bookingRepositoryProvider).proposePrice(
-            booking.id,
-            amount: amount,
-            proposedBy: me.uid,
-          ),
+      () => ref
+          .read(bookingRepositoryProvider)
+          .proposePrice(booking.id, amount: amount, proposedBy: me.uid),
       'Price sent for approval',
     );
   }
@@ -513,11 +553,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     if (amount == null || !mounted) return;
 
     await _run(
-      () => ref.read(bookingRepositoryProvider).proposePrice(
-            booking.id,
-            amount: amount,
-            proposedBy: me.uid,
-          ),
+      () => ref
+          .read(bookingRepositoryProvider)
+          .proposePrice(booking.id, amount: amount, proposedBy: me.uid),
       'Price sent — waiting for the artisan to approve',
     );
   }
@@ -541,10 +579,15 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
               child: Row(
                 children: [
                   Expanded(
-                      child: Text('How would you like to pay?',
-                          style: AppTextStyles.titleMedium())),
-                  Text(_money(booking.amountDue),
-                      style: AppTextStyles.titleMedium()),
+                    child: Text(
+                      'How would you like to pay?',
+                      style: AppTextStyles.titleMedium(),
+                    ),
+                  ),
+                  Text(
+                    _money(booking.amountDue),
+                    style: AppTextStyles.titleMedium(),
+                  ),
                 ],
               ),
             ),
@@ -569,7 +612,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
 
     if (choice == 'cash') {
       await _run(
-        () => ref.read(bookingRepositoryProvider).recordPayment(
+        () => ref
+            .read(bookingRepositoryProvider)
+            .recordPayment(
               booking.id,
               method: 'cash',
               amount: booking.amountDue,
@@ -580,8 +625,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     }
 
     // Online: load the artisan so the Transfer tab can show bank details.
-    final artisan =
-        await ref.read(artisanRepositoryProvider).getById(booking.artisanId);
+    final artisan = await ref
+        .read(artisanRepositoryProvider)
+        .getById(booking.artisanId);
     if (!mounted) return;
 
     final result = await PaymentGatewayDialog.show(
@@ -593,7 +639,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     if (result == null || !mounted) return;
 
     await _run(
-      () => ref.read(bookingRepositoryProvider).recordPayment(
+      () => ref
+          .read(bookingRepositoryProvider)
+          .recordPayment(
             booking.id,
             method: result.method,
             channel: result.channel,
@@ -613,11 +661,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     if (amount == null || !mounted) return;
 
     await _run(
-      () => ref.read(bookingRepositoryProvider).confirmCashPayment(
-            booking.id,
-            amount: amount,
-            confirmedBy: me.uid,
-          ),
+      () => ref
+          .read(bookingRepositoryProvider)
+          .confirmCashPayment(booking.id, amount: amount, confirmedBy: me.uid),
       'Payment confirmed',
     );
   }

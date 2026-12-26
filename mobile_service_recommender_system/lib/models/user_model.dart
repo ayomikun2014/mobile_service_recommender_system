@@ -49,7 +49,9 @@ class UserModel {
       latitude: (map['latitude'] as num?)?.toDouble() ?? 0,
       longitude: (map['longitude'] as num?)?.toDouble() ?? 0,
       isActive: (map['isActive'] ?? map['is_active']) as bool? ?? true,
-      isEmailVerified: (map['isEmailVerified'] ?? map['is_email_verified']) as bool? ?? false,
+      isEmailVerified:
+          (map['isEmailVerified'] ?? map['is_email_verified']) as bool? ??
+          false,
       createdAt: _parseDate(map['createdAt'] ?? map['created_at']),
       updatedAt: _parseDate(map['updatedAt'] ?? map['updated_at']),
       fcmToken: (map['fcmToken'] ?? map['fcm_token']) as String?,
@@ -57,21 +59,21 @@ class UserModel {
   }
 
   Map<String, dynamic> toMap() => {
-        'id': uid,
-        'email': email,
-        'full_name': fullName,
-        'phone': phone,
-        'photo_url': photoUrl,
-        'role': role,
-        'address': address,
-        'latitude': latitude,
-        'longitude': longitude,
-        'is_active': isActive,
-        'is_email_verified': isEmailVerified,
-        'created_at': createdAt.toIso8601String(),
-        'updated_at': updatedAt.toIso8601String(),
-        'fcm_token': fcmToken,
-      };
+    'id': uid,
+    'email': email,
+    'full_name': fullName,
+    'phone': phone,
+    'photo_url': photoUrl,
+    'role': role,
+    'address': address,
+    'latitude': latitude,
+    'longitude': longitude,
+    'is_active': isActive,
+    'is_email_verified': isEmailVerified,
+    'created_at': createdAt.toIso8601String(),
+    'updated_at': updatedAt.toIso8601String(),
+    'fcm_token': fcmToken,
+  };
 
   UserModel copyWith({
     String? uid,
